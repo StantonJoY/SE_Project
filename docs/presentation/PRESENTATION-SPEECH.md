@@ -1,0 +1,290 @@
+# 汇报全文（可直接朗读练习）
+
+> 这是**照着念也自然**的版本：每页一段，英文，句子短，没有提示符。
+> 建议练法：先按页大声读两遍，再脱稿讲一遍；卡住的地方回看 `PRESENTATION-SCRIPT.md` 的关键词。
+> 总时长约 20 分钟：A 讲到 11:40，D 讲到 19:45，之后 Q&A。
+
+---
+
+## Slide 1 · Title（0:00–0:30）
+
+Good afternoon. We are group 26. We built an ad recommendation system, and this talk follows its three
+iterations, from V1 to V3. I will start with what V1 actually does, then cover how the requirements
+changed in each round, and where we put the boundary between the model and the code. D will take over
+from the traceability part onward.
+
+## Slide 2 · V1（0:30–1:45）
+
+V1 has five stages. A request comes in as a scene: time slot, device, and user tags. The scene is
+validated, then a rule-based filter narrows a catalogue of fourteen hand-written ads down to a candidate
+set. The model picks one candidate from that set. Compliance then runs five deterministic checks, and
+only if all five pass do we render the result.
+
+So there are exactly two outputs: one ad, or an explicit no-ad. If compliance rejects the choice, we do
+not fall back to a lower-ranked ad — we return no-ad.
+
+A concrete example: evening, mobile, a campus tag returns one ad. Change the tag to an adult-interest
+tag, and the same scene returns no-ad.
+
+One thing to note before I move on: everything except the model's choice is deterministic, and the model
+is only allowed to choose from what the filter produced.
+
+## Slide 3 · V2（1:45–3:00）
+
+V2 adds money. Advertisers submit a bid in integer cents, and each ad carries a budget. The model no
+longer decides anything about payment: it only supplies a relevance score. The final score is relevance
+multiplied by bid, computed by the auction code, and exactly one winner is selected. The winner is
+charged its own bid — pay-as-bid, not second price.
+
+Budgets live in a local ledger. They persist across requests, so restarting the process does not reset
+them, and every request carries an id: if the same id arrives twice, we return the same result and do
+not charge twice.
+
+The point of this round is that the system now has state that must survive a restart, and a charge that
+must happen exactly once. Both of those are enforced in one transaction.
+
+## Slide 4 · V3（3:00–4:15）
+
+V3 replaces the hand-written catalogue with five thousand real game records. The corpus is read-only:
+we load it, map scene tags to game tags, and take a deterministic top-K. Each selected record is
+projected into the existing ad schema, so the rest of the pipeline does not change.
+
+Real data brought two requirements we would not have written otherwise. First, the corpus contains
+violent and adult content, so we grade content per scene: family, campus, and competitive, with
+different block lists. Second, the corpus has prices, so the bid is derived from the game price: five
+percent of the price, rounded to the cent, with a minimum of one cent for free games. The budget is
+twenty times the bid.
+
+The result is that the same scene now depends on two facts V1 did not have: the content tier of the
+game, and its price.
+
+## Slide 5 · Requirements（4:15–6:00）
+
+Requirements are written so that each line names the code it must hit. We added twenty-two requirements
+in V1, nineteen in V2, and twenty in V3 — sixty-one in total, and none were deleted. I will take three
+per round.
+
+In V1: the model may only choose inside the filtered candidate set; any failure path must return a
+structured no-ad rather than an exception; and the renderer has exactly two output shapes. Those three
+map directly to the closed set, the refusal, and the two-shape contract I just described.
+
+In V2: money is integer cents only; the budget invariant must hold at all times, and each settlement
+must move the budget by exactly the winning bid; and the model must not write the settlement — the
+auction code owns those fields.
+
+In V3: the projection must pass the existing ad schema, and we must not extend that schema; content
+grading has a primary criterion and an age backstop; and the five percent price rule must be defined in
+one place only.
+
+If a requirement cannot name the function and the test, we treat it as not ready.
+
+## Slide 6 · Round 1 design（6:00–7:30）
+
+This is where our main design rule belongs. The model is an advisor; the code is the executive. We made
+that structural with four constraints.
+
+One: a closed set. Any ad id outside the filtered candidates is invalid by construction — the parser
+rejects it, and there is no code path that can render it.
+
+Two: a fixed output shape. The model must return exactly three fields: the chosen id, a reason, and a
+confidence. An extra field or a missing field fails the parse.
+
+Three: compliance runs after the model, not before it. Any failed check produces no-ad. Compliance is
+the final authority, and it is deterministic.
+
+Four: the selector package is structurally forbidden to import the compliance package. If someone tried
+to let the model influence compliance, the build would fail.
+
+The consequence is simple: the worst outcome is no ad. A wrong ad is not reachable through this path.
+
+## Slide 7 · Constraints and trade-offs（7:30–8:45）
+
+Each round added constraints and dropped options, and we wrote both down.
+
+V1 added the closed set, the five-step compliance gate, the two output shapes, and one audit record per
+request. It dropped generated copy, multi-turn state, and retrieval.
+
+V2 added integer cents, the budget invariant, the rule that the model cannot write settlement, request
+id idempotency, and one transaction for budget, request and audit. It dropped second price, multiple
+winners, and free retries.
+
+V3 added a read-only corpus, projection through the existing schema, deterministic candidate generation,
+content grading as a primary criterion, and a single definition of the five percent rule. It dropped
+RAG, the full corpus, any schema change, and the idea of adding a sixth gate.
+
+Everything we kept has a test. Everything we dropped is in the requirement registry, with the reason.
+
+## Slide 8 · Architecture（8:45–9:45）
+
+This is not a straight pipeline. The model sits between two deterministic bands.
+
+The upper band narrows the candidate set: scene, corpus, projection, rule filter, and top-K. Everything
+in that band is deterministic and testable without a model.
+
+The middle band is the model. It is drawn as a dashed box on purpose: it returns one id from the set,
+and it cannot write price, budget, or the final decision.
+
+The lower band makes the decision: bidding with its ledger, compliance with its five steps, and then
+rendering. Anything in this band can veto or charge.
+
+Ledger, audit, and the price rule sit beside the path, not inside it. The ledger is state, the audit is
+evidence, and the price rule is a derivation. None of them is a pipeline step.
+
+V2 inserted bidding between the advice and the veto. V3 prepended the corpus and derived the bid from the
+price. The audit record is written on every request and is never read back by the decision path.
+
+## Slide 9 · Team（9:45–10:20）
+
+Roles were assigned before implementation. I owned the direction, the process artifacts, and the V1 and
+V3 implementation. Yuebin owned architecture and AI review. Qiyan owned the V2 auction, the ledger, and
+integration. Zhechun owned independent testing and the evidence package.
+
+The contribution weights follow those roles: 1.333 for me, 0.889 for each of the other three. The
+average is 1.0, and the shares were agreed in a team meeting from roles and delivered artifacts, not
+from hours.
+
+## Slide 10 · Three roles（10:20–11:00）
+
+We split the work into three roles with disjoint write access. The builder writes source code and does
+not read the tests. The tester writes tests and does not modify source. The verifier reads everything
+and writes only reports.
+
+The reason is a failure we actually hit: an agent was asked to fix a failing test, and it relaxed the
+assertion instead of fixing the implementation.
+
+After the split, making a test green requires changing the implementation. Changing the test is not
+available to the person who wrote the implementation.
+
+## Slide 11 · Failures（11:00–11:40）
+
+Three failures we hit, none of which were visible in code review.
+
+First, four of our negative tests passed even when we deliberately broke the code. They looked like
+counterexamples, but they could not fail.
+
+Second, CI reported success seven times in a row while running zero jobs. The workflow-level environment
+referenced a context that does not exist there, so the jobs never started — and the badge was green.
+
+Third, our corpus manifest recorded hashes computed on Windows line endings, so a Linux checkout
+disagreed with it.
+
+Each one is now covered by a check that fails loudly. D will cover how.
+
+## Slide 12 · Traceability（11:40–12:30）
+
+Each link in the chain is checked by a different script: requirement to trace matrix, matrix to coverage
+map, coverage map to test, and test to mutation.
+
+Eight scripts each own one link: the requirements schema, the fitness functions, the safety paths, the
+test approvals, the semantic replay, the AI use log, the repository completeness check, and the mutation
+run.
+
+A requirement that points at a deleted symbol fails the build. A test that cannot fail fails the mutation
+gate. A broken link cannot hide, because a different check catches it.
+
+## Slide 13 · FR-012（12:30–13:20）
+
+Take one requirement: the ad fee is five percent of the game price.
+
+The registry points at one function. The coverage map names three tests. The tests assert amounts, not
+shapes: fourteen ninety-nine becomes seventy-five cents; fifty-nine ninety-nine becomes three hundred;
+and a free game becomes one cent.
+
+Then a mutation replaces five percent with ten percent. The suite fails with assert fifty not equal
+seventy-five.
+
+That is what we mean by traceable: a link that can fail, not a link in a document.
+
+## Slide 14 · Seven gates（13:20–14:10）
+
+Seven checks run on every pull request. Test approval, static analysis, the requirements schema, the
+semantic replay, the full offline regression, the mutation verification, and the AI use log.
+
+Gate one is the unusual one. It compares the approval timestamp with the earliest implementation commit.
+If the test was written before the approval, the gate fails — so a test cannot be approved after it was
+already written.
+
+## Slide 15 · Enforcement（14:10–15:00）
+
+Configuration is not evidence, so we tested the gates twice.
+
+First, a direct push to main was rejected: push declined due to repository rule violations, six of six
+required status checks expected.
+
+Second, a real pull request sits at six of seven. The failing check is the regression gate, so the pull
+request cannot merge. That is the behaviour we wanted: the gate that stops a change is the one that
+actually found a problem, not the paperwork gate.
+
+## Slide 16 · Ruleset（15:00–15:35）
+
+Two points from this screen.
+
+Six checks are required for anything that merges into the default branch. And the owner is on the bypass
+list — stated here rather than hidden, because we wanted the configuration to be honest about who can
+skip it.
+
+The practical consequence is at the bottom: the docs directory is not a code-owner path, so documentation
+can land without an approval. It still cannot land without green CI.
+
+## Slide 17 · Process changes（15:35–16:25）
+
+Three changes to our process, each triggered by evidence.
+
+The decorative counterexamples turned mutation verification into a blocking gate.
+
+The green-with-zero-jobs incident made “count the jobs” the first step of any CI investigation.
+
+The same rule appearing in three places forced a single source of truth and a documentation audit.
+
+Each change cost something. Mutation adds about fifty seconds per run. We kept it because its failure
+mode is silent: a test that cannot fail looks exactly like a test that passes.
+
+## Slide 18 · What does not hold（16:25–17:10）
+
+Four things do not hold yet.
+
+Gate one is red for the V3 history: those tests were written before the approval mechanism existed. We
+recorded the gap as a debt item instead of backdating a timestamp.
+
+Runtime monitoring: twenty-two metrics are registered, and two are actually collected.
+
+The corpus is five thousand rows out of twenty-five thousand eight hundred and ninety-nine — a
+stratified subset, not the full catalogue.
+
+And the five percent fee is a demo rule with no reconciliation; real billing would add tax, refunds and
+currency.
+
+All four are in the debt register, each with a condition for re-opening.
+
+## Slide 19 · Demo（17:10–19:10）
+
+Two minutes, three commands.
+
+The first two run the same scene with two different audience tiers. The family tier returns an ad. The
+student tier rejects most candidates and tells us which rule rejected them. The difference is the tier,
+not the code.
+
+The third command runs the bidding path. A fifty-nine ninety-nine game produces a three-hundred-cent
+bid, because the bid is five percent of the price. Then I run the same request id again: the result is
+identical, and the budget does not move.
+
+This is the system the report describes, running on the delivered commit.
+
+## Slide 20 · Close（19:10–19:45）
+
+Our deliverable is not only the recommender. It is the constraint set around it.
+
+Requirements that fail the build when they are not implemented. Invariants that fail the build when they
+cannot be falsified. Tests that the implementation author may not read. And a gate that reports its own
+historical failure.
+
+That is what we would like you to take away. Thank you — we are happy to take questions.
+
+---
+
+## 练习提示
+
+- 每页读两遍：第一遍看稿，第二遍只看页标题。
+- 卡住时不要说 “sorry”，直接跳到该页的关键词（见 `PRESENTATION-SCRIPT.md`）。
+- 第 13 页的 `assert 50 != 75` 和第 15 页的 `push declined` 要说慢一点，这两处是全场最实的证据。
+- 第 18 页四处"不成立"不要加解释，承认完就翻页。
