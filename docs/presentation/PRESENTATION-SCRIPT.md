@@ -149,24 +149,24 @@
 
 ### 8 · 架构怎么演进 —— 8:45–9:45
 
-**这页讲什么**：三轮是同一张图在长：盒子在加，流向不变，末端那道合规门没动。
+**这页讲什么**：不是一条直线，而是三条带：候选被收窄 → 模型只给建议 → 决策层可以否决或扣费；账本与审计在**旁边**，不在链上。
 
 **三个点**
-1. V1：场景 → 预筛 → 候选 → 模型 → 合规 → 渲染 → 审计。
-2. V2：在模型和合规之间插入竞价；账本旁挂；审计多一份竞价格局。
-3. V3：最左加只读语料 → 投影 → 预筛 → top-K → 模型 → 竞价 → 合规（分级在主判据内）→ 渲染；定价从语料连到竞价。
+1. 带 1（确定性）：场景、语料、投影、规则过滤、top-K —— 把候选收窄。
+2. 带 2（建议，虚线）：模型只能从收窄后的集合里返回一个 `ad_id`，不能写价格、预算或最终决定。
+3. 带 3（确定性）：竞价 + 账本 → 合规五步 → 渲染；`beside the path` 是预算账本、append-only 审计、5% 定价规则。
 
 **怎么说**
-- 直接说：*"This diagram is the same one growing across three rounds."*
-- 关键词：`seven boxes` → `insert bidding` → `prepend corpus, attach pricing`
-- 收在：*"The compliance gate stays last in all three versions."*
+- 直接说：*"This is not a straight pipeline. The model sits between two deterministic bands."*
+- 关键词：`narrow → advise → decide` → `ledger and audit beside the path` → `V2 inserted bidding, V3 prepended corpus`
+- 收在：*"Everything above narrows; everything below can veto or charge."*
 
 **指着图说三句**
-1. 灰色是 V1 的盒子，三轮没重写。
-2. 橙色是 V2 插进去的，位置在建议之后、合规之前。
-3. 蓝色是 V3 加的，语料只读，定价只有一个方向。
+1. 上面一条带：候选是怎么被收窄的（V3 的语料、投影、top-K 是蓝的）。
+2. 中间一条虚线：模型只是建议，写不了价格和最终决定。
+3. 下面一条带：竞价与合规；账本和审计在带外面，属于状态与证据，不是流程步骤。
 
-**不用讲**：逐盒介绍。
+**不用讲**：逐盒介绍；不要念图例。
 
 ---
 
