@@ -1,405 +1,350 @@
-# 讲稿（第二版）：先想清楚，再决定怎么说
+# 讲稿（第三版）：先讲清"做了什么"，再讲"怎么约束 AI"
 
-> 第一版是"逐字稿"，读起来顺，但现场只能跟着念。这一版换成**三层**：
-> **① 这页要讲清的一件事 → ② 必须落地的三个点 → ③ 怎么讲（三句话 + 提词）**。
-> 目标：每页只背 **2 句**（开场、落点）+ 记 **3–5 个关键词**，其余靠现场组织。
-> 时长：20 分钟（A：1–11 页 10:40；D：12–20 页 8:00；19:10 后 Q&A）。
+> 结构按要求改成三段：
+> **① 系统在做什么（V1→V2→V3 三次迭代，先不提"顾问/执行官"）**
+> **② 需求怎么拆（每轮挑重点，直接对得上功能）**
+> **③ 第一轮设计细讲（这里才引出"AI 是顾问、代码是执行官"，讲怎么约束 AI）**
+> 每页仍是四层：**要讲清的一件事 → 三个落地点 → 怎么讲（开场句/提词/落点句）→ 不要讲**。
+> 时长：20 分钟（A：1–11 页 11:25；D：12–20 页 8:25；19:50 后 Q&A）。
+> 幻灯片按此顺序重建（本轮先定稿讲稿）。
 
 ---
 
 ## 讲之前：三条规矩
 
-1. **一页只讲一件事。** 如果一句话说不清这页要讲什么，这页就该拆或该删。
-2. **每页三句话：断言 → 证据 → 代价。** 断言是观点，证据是数字/文件/截图，代价是我们放弃了什么。
-   只讲断言 = 空话；只讲证据 = 念稿；加上代价 = 可信。
-3. **不念幻灯片。** 观众会自己读。你念的是幻灯片**没有写**的那句因果。
-
-**每页的记法**：开场句（背）→ 关键词（看提示卡）→ 落点句（背）。中间允许自由发挥。
+1. **一页只讲一件事。** 一句话说不清这页要讲什么，就该拆。
+2. **每页三句：是什么 → 所以怎样 → 代价是什么。** 第 ③ 段之前不要讲"架构哲学"，只讲行为。
+3. **不念幻灯片。** 观众会自己读；你讲的是屏幕上**没写**的那句因果。
 
 ---
 
-## A 部分（第 1–11 页，约 10 分 40 秒）
+## A 部分（第 1–11 页，约 11 分 25 秒）
 
 ### 1 · 封面 —— 0:00–0:30
 
-**要讲清的一件事**：这不是"我们做了个推荐系统"，而是"三轮需求把系统改成了现在这样"。
+**要讲清的一件事**：我们做了一个**能跑起来的广告推荐系统**，而且做了三轮。
 
 **必须落地的三点**
-1. 一句话主张：AI 是顾问，代码是执行官。
-2. 三轮、三个触发（不展开）。
+1. 一句话说清它是什么：给一个场景，选一条广告；选不出就明确说"不投"。
+2. 三轮不是三个项目，是同一个系统的三次迭代。
 3. 我们四个人。
 
 **怎么讲**
-- 开场句（背）：*"We built a recommendation engine — but the story is how three rounds of requirements changed it."*
-- 提词：`advisor / executive` → `three rounds` → `four of us`
-- 落点句（背）：*"Each round was triggered by something the previous round could not do."*
+- 开场句（背）：*"We built an ad recommendation engine — one system, three iterations."*
+- 提词：`scene in → one ad out` → `three rounds` → `four of us`
+- 落点句（背）：*"Each round added something the previous round could not do."*
 
-**不要讲**：功能列表、技术栈、"我们很努力"。
+**不要讲**：顾问/执行官、架构图、技术栈。
 
 ---
 
-### 2 · 三个数字 —— 0:30–1:15
+### 2 · 第一轮：这个系统到底做什么 —— 0:30–1:45
 
-**要讲清的一件事**：61 不是一次写完的，是 22 + 19 + 20 **累加**，而且一条没删。
+**要讲清的一件事**：输入一个场景，输出一条广告，或者明确地输出"无广告"。
 
 **必须落地的三点**
-1. 61 条需求 / 679 个测试 / 33 条变异。
-2. 679 的来源：每轮都把上一轮的测试全跑一遍。
-3. 33 的意义：覆盖率说明代码跑过，变异说明断言会疼。
+1. 输入是场景：时段、设备、用户标签；候选来自一个手写的 14 条素材库。
+2. 流程：规则预筛出候选 → LLM 从候选里挑一条 → 五步合规检查 → 渲染。
+3. **合规说不，就没有广告**——不是降级成次优广告，是 `no_ad`。
 
 **怎么讲**
-- 开场句：*"Three numbers — and one of them matters more than it looks."*
-- 提词：`61 = 22+19+20` → `679 re-runs everything` → `33 = can fail`
-- 落点句：*"Requirements were not written once; each round added a slice, and the old slices stayed in force."*
+- 开场句（背）：*"Round one is small enough to explain in one breath."*
+- 提词：`scene in` → `14 ads` → `pick one` → `five checks` → `no_ad`
+- 落点句（背）：*"The interesting output is not the ad — it is the refusal."*
 
-**不要讲**：每条需求的细节、测试框架选型。
+**举一个具体例子**（10 秒）：晚上、手机、校园标签 → 命中一条；把标签换成"成人向" → 直接被拒，返回 `no_ad`。
+
+**不要讲**：五步的每一步细节（第 6 页再讲）、LLM 模型名。
 
 ---
 
-### 3 · 三轮对照表 —— 1:15–3:00（本场最重要的一页）
+### 3 · 第二轮：广告主开始出价 —— 1:45–3:00
 
-**要讲清的一件事**：三轮解决的是**三个不同的问题**，不是一个问题的三次优化。
+**要讲清的一件事**：从"系统挑一条"变成"广告主报价竞争，赢家按出价扣预算"。
 
 **必须落地的三点**
-1. V1 的问题：AI 组件能不能被约束？（→ 闭集 + 五步合规 + 14 条手写广告）
-2. V2 的问题：推荐是免费的，没有预算、没有竞争、不持久。（→ 竞价 + 账本 + 幂等）
-3. V3 的问题：14 条手写广告让推荐像玩具。（→ 真实语料 + 内容分级 + 定价）
+1. 输入多了一样东西：**报价**（整数分），和一条广告的预算。
+2. 打分：LLM 只给相关性，最终分数 = 相关性 × 出价；一个赢家；按出价扣费。
+3. 预算**跨请求持久**，同一个 `request-id` 重放**不重复扣费**。
 
 **怎么讲**
-- 开场句：*"Three rounds, three different problems — and one column nobody likes to read."*
-- 提词（横着走）：`V1 constraint` → `V2 money` → `V3 credibility`
-- 然后竖着指最右列：`gave up: retrieval / second price / RAG`
-- 落点句：*"Each round had to say what it gave up. Read the last column."*
+- 开场句（背）：*"Round two adds money — and money breaks naive designs."*
+- 提词：`bids in cents` → `relevance × bid` → `one winner` → `budget persists` → `idempotent`
+- 落点句（背）：*"The system now has state that must survive a restart, and a charge that must happen exactly once."*
 
-**不要讲**：逐行念表格；不要解释"我们很忙"。
-
-**动作**：手指（或激光笔）在最后一列停留 2 秒。
+**不要讲**：Vickrey、账本表结构、幂等实现。
 
 ---
 
-### 4 · 第二轮：竞价 → 需求 —— 3:00–4:20
+### 4 · 第三轮：换成真实游戏语料 —— 3:00–4:15
 
-**要讲清的一件事**：一个需求（预算必须持久、不能重复扣费）**逼出**了四个设计决定。
+**要讲清的一件事**：把 14 条手写素材换成 **5,000 条真实游戏条目**，并因此多出两件事：内容分级和定价。
 
 **必须落地的三点**
-1. 整数分：账本里不出现浮点。
-2. 单事务：预算 + 请求 + 审计一起写，避免"半扣费"。
-3. pay-as-bid 而非 Vickrey；合规在竞价**之后**（先算钱，后否决）。
+1. 语料只读：游戏名、标签、内容警告、年龄分级、定价；按场景标签做确定性 top-K。
+2. 内容分级：语料里有暴力/成人内容，所以按场景三档（家庭/校园/竞技）拒绝。
+3. 定价：出价 = 游戏定价的 **5%**（四舍五入到分，免费游戏保底 1 分），预算 = 出价 × 20。
 
 **怎么讲**
-- 开场句：*"Round two is the cleanest example of requirement forcing design."*
-- 提词：`integer cents` → `one transaction` → `pay-as-bid` → `compliance after auction`
-- 落点句：*"We gave up second-price incentives because they are hard to explain and easy to game."*
+- 开场句（背）：*"Round three replaces the toy catalogue with five thousand real games."*
+- 提词：`read-only corpus` → `top-K by tags` → `three tiers` → `5% of price`
+- 落点句（背）：*"Real data did not just change the ads; it forced content grading and a price rule."*
 
-**不要讲**：竞价算法细节、SQLite 语法、覆盖率数字。
+**不要讲**：Steam API、抽样算法、25899 这个总数（留到第 18 页当局限说）。
 
 ---
 
-### 5 · 第三轮：真实数据改的是需求 —— 4:20–5:45
+### 5 · 需求怎么拆：每轮只挑对得上功能的 —— 4:15–6:00
 
-**要讲清的一件事**：接语料不是"换数据"，是**三条不能动的约束**逼出的新需求。
+**要讲清的一件事**：每条需求都能指到一个**具体功能**，每个功能背后有一组**具体测试**。
+
+**必须落地的三点**（每轮 3 条，正好 9 条，现场可指着说）
+1. **V1**：`ARCH-002` LLM 只能在闭集里选；`FR-003` 失败必须给 `no_ad`；`FR-004` 两种输出形态。
+2. **V2**：`ARCH-008` 金额只用整数分；`ARCH-005/007` 预算不变式与入账精确；`ARCH-012` LLM 不决定成交。
+3. **V3**：`ARCH-013` 投影不扩 schema；`NFR-SAFETY-008/010` 内容分级；`FR-012` 5% 定价。
+
+**怎么讲**
+- 开场句（背）：*"We did not write requirements as prose. Each line names what it must hit."*
+- 提词：`V1 closed set / no_ad / two shapes` → `V2 cents / budget / LLM excluded` → `V3 projection / tiers / 5%`
+- 落点句（背）：*"If you cannot name the function and the test, it is not a requirement yet."*
+
+**不要讲**：需求总数 61、MoSCoW 58/3、类型化的机制（这些留到第 7 页一句带过）。
+
+**动作**：讲 V2 那条 `ARCH-012` 时停一下——它是第 6 页的引子（LLM 不决定成交）。
+
+---
+
+### 6 · 第一轮的设计：AI 是顾问，代码是执行官 —— 6:00–7:30
+
+**要讲清的一件事**：模型只**建议**，能不能展示由**确定性代码**说了算；所以我们把它"关"在四个约束里。
 
 **必须落地的三点**
-1. `Ad` schema 不变 → 额外事实走旁路。
-2. 不加第六步 → 分级放进既有场景步。
-3. `policy=None` 时合规与 V1 **逐位一致**（有测试逐字段比对）。
+1. **闭集**：候选之外的广告，模型输出了也不算。
+2. **严格 JSON**：字段恰好三个（`ad_id` / `reason` / `confidence`），多一个少一个都判失败。
+3. **合规在模型之后**：五步检查任一失败即 `no_ad`；且 `selector/` **结构上禁止** import `compliance/`。
 
 **怎么讲**
-- 开场句：*"Round three looks like plugging in a dataset. It was not."*
-- 提词：`schema unchanged` → `not a sixth gate` → `policy=None equals V1`
-- 落点句：*"The corpus changed the requirements, not just the data."*
+- 开场句（背）：*"This is where the sentence we built everything around belongs: the AI is an advisor, the code is the executive."*
+- 提词：`closed set` → `three fields` → `five checks after the model` → `import forbidden`
+- 落点句（背）：*"The worst case is no ad — never a wrong ad."*
 
-**不要讲**：语料字段、Steam API、抽样算法。
+**为什么这句要放这里**（讲给观众听的那层）：因为第 2 页已经看到了"拒绝"这个输出，现在才解释**拒绝是怎么被保证的**。
+
+**不要讲**：prompt 全文、temperature、模型对比。
 
 ---
 
-### 6 · 可校验 + 四条取舍 —— 5:45–6:45
+### 7 · 取舍：每轮都写下了代价 —— 7:30–8:30
 
-**要讲清的一件事**：每轮都必须**可校验**，并且**公开代价**。
+**要讲清的一件事**：三轮都做了取舍，而且把代价**写进了仓库**。
 
 **必须落地的三点**
-1. 类型决定必填：功能→符号；不变量→兜底；质量→指标。
-2. 四条取舍写在注册表里，不是口头承诺。
-3. 最后一条：Gate 1 对 V3 历史是红的，我们没改时间戳。
+1. V1：放弃生成式文案与检索——只做闭集选择。
+2. V2：放弃次价激励——pay-as-bid 更好解释、更难被策略化。
+3. V3：放弃 RAG 与大部分语料——向量库破坏零依赖与可复现；5000/25899 是分层子集。
 
 **怎么讲**
-- 开场句：*"Two rules made three rounds survivable."*
-- 提词：`type → required fields` → `four tradeoffs in the registry` → `red gate, not hidden`
-- 落点句：*"We wrote down what we lost — including a gate we could have painted green."*
+- 开场句（背）：*"Every round paid for what it added."*
+- 提词：`no generation` → `no second price` → `no RAG` → `subset`
+- 落点句（背）：*"The tradeoffs are in the registry, not in our heads."*
 
-**不要讲**：MoSCoW 定义、schema 字段名。
+**不要讲**：13 条被否方案逐条列。
 
 ---
 
-### 7 · 一条权威链 —— 6:45–7:45
+### 8 · 三轮，一套代码 —— 8:30–9:15
 
-**要讲清的一件事**：模型在链**里面**，不在链**上面**。
-
-**必须落地的三点**
-1. 顺序：sanitize → 闭集 → 建议 → 合规 → 渲染 → 审计。
-2. 合规在模型之后，且可以否决。
-3. `selector/` 结构上**禁止** import `compliance/`。
-
-**怎么讲**
-- 开场句：*"Nine elements, one chain — and the model is not on top."*
-- 提词：`closed set` → `compliance vetoes` → `import forbidden`
-- 落点句：*"The dependency would invert the authority boundary, so the build forbids it."*
-
-**不要讲**：九个元素逐个介绍。
-
----
-
-### 8 · 只扩展，不替换 —— 7:45–8:30
-
-**要讲清的一件事**：三轮都在**同一套代码**上做加法，基线文件没被重写。
+**要讲清的一件事**：三轮都是**加法**，第一轮的素材与场景代码没被重写。
 
 **必须落地的三点**
 1. V2 是新入口 + 新包；V3 是第九个元素 + 注入策略。
-2. `ads/`、`scene/` 在 V3 没动过。
-3. 可验证：`git diff`。
+2. `ads/`、`scene/` 在 V3 没动过，`git diff` 可查。
+3. 不注入 V3 策略时，合规行为与 V1 一致（有测试逐字段比对）。
 
 **怎么讲**
-- 开场句：*"Three rounds, one codebase."*
-- 提词：`new entry point` → `ninth element` → `git diff proves it`
-- 落点句：*"Additive is not a slogan here; it is a diff you can run."*
+- 开场句（背）：*"Three rounds, one codebase."*
+- 提词：`new entry point` → `ninth element` → `diff` → `equals V1 without policy`
+- 落点句（背）：*"Additive is not a slogan here; it is a diff you can run."*
 
-**不要讲**：目录树。
+**不要讲**：目录树、包名清单。
 
 ---
 
-### 9 · 四个角色 —— 8:30–9:10
+### 9 · 四个角色与贡献 —— 9:15–9:55
 
-**要讲清的一件事**：角色**先定**，数字**后算**——所以贡献比例不是事后编的。
+**要讲清的一件事**：角色先定，贡献比例后算。
 
 **必须落地的三点**
-1. 四人的职责各一句。
+1. 四人各一句职责。
 2. 1.333 / 0.889 ×3，平均 1.000。
-3. 依据：角色 + 交付物对照，团队会议确认，不用工时。
+3. 依据是角色 + 交付物，团队会议确认，不用工时。
 
 **怎么讲**
-- 开场句：*"Four roles fixed before the first line of code."*
+- 开场句（背）：*"Four roles fixed before the first line of code."*
 - 提词：`who owned what` → `1.333 vs 0.889` → `roles, not hours`
-- 落点句：*"The numbers follow the roles, not the other way round."*
+- 落点句（背）：*"The numbers follow the roles, not the other way round."*
 
-**不要讲**：自评内容、谁加班多。
+**不要讲**：自评、谁更辛苦。
 
 ---
 
-### 10 · 三种角色：盲测 —— 9:10–9:55
+### 10 · 三种角色：写实现的不能读测试 —— 9:55–10:40
 
-**要讲清的一件事**：让测试变绿的**唯一合法办法**是改实现。
+**要讲清的一件事**：让测试变绿的唯一合法办法是改实现。
 
 **必须落地的三点**
-1. BUILD 写 `src/`，不许读 `tests/`；TESTER 反过来。
+1. BUILD 写 `src/`，不读 `tests/`；TESTER 反过来。
 2. 原因是一个真实事故：agent 把断言改松了。
 3. 结果：测试成了独立的证伪工具。
 
 **怎么讲**
-- 开场句：*"We separated three roles on purpose — because of a failure we actually hit."*
-- 提词：`builder blind` → `tester mirror` → `assertion was relaxed`
-- 落点句：*"After the split, the only way to turn a test green is to change the implementation."*
+- 开场句（背）：*"We separated three roles on purpose — because of a failure we hit."*
+- 提词：`builder blind` → `tester mirror` → `assertion relaxed`
+- 落点句（背）：*"After the split, the only way to turn a test green is to change the implementation."*
 
-**不要讲**：三角色的课程出处。
+**不要讲**：课程出处、角色定义原文。
 
 ---
 
-### 11 · agent 犯的错 —— 9:55–10:40
+### 11 · agent 犯的错 —— 10:40–11:25
 
 **要讲清的一件事**：三个失败都**不是读代码**能发现的。
 
 **必须落地的三点**
 1. 四条"反例"怎么改都绿。
 2. CI 显示成功 7 次，实际 0 个 job。
-3. 清单哈希在 CRLF 上算的，Linux 上对不上。
+3. 清单哈希按 CRLF 算，Linux 上对不上。
 
 **怎么讲**
-- 开场句：*"Three concrete failures. None of them were caught by reading code."*
-- 提词：`decorative counterexamples` → `zero jobs, green badge` → `CRLF hashes`
-- 落点句（交接）：*"D will take you through what we built to catch this — traceability, gates, and what we changed."*
+- 开场句（背）：*"Three concrete failures. None were caught by reading code."*
+- 提词：`decorative counterexamples` → `zero jobs` → `CRLF hashes`
+- 落点句（交接）：*"D will show what we built to catch this — traceability, gates, and what we changed."*
 
 **不要讲**：修复细节（第 17 页再讲）。
 
 ---
 
-## D 部分（第 12–20 页，约 8 分钟）
+## D 部分（第 12–20 页，约 8 分 25 秒）
 
-### 12 · 可追溯：一条链 —— 10:40–11:30
+### 12 · 可追溯：一条链 —— 11:25–12:15
 
 **要讲清的一件事**：链上每一环由**不同脚本**把守，断一环就构建失败。
 
-**必须落地的三点**
-1. 需求 → 矩阵 → 覆盖表 → 测试 → 变异。
-2. 八个脚本各管一环。
-3. 指向已删除符号的需求会让构建失败。
+**三点**：需求 → 矩阵 → 覆盖表 → 测试 → 变异；八个脚本各管一环；指向已删除符号的需求会让构建失败。
 
-**怎么讲**
-- 开场句：*"Everything traces through one chain."*
-- 提词：`matrix` → `coverage map` → `eight scripts` → `fails the build`
-- 落点句：*"A broken link cannot hide, because eight different checks would each catch it."*
+**怎么讲**：开场 *"Everything traces through one chain."* → 提词 `matrix → coverage map → eight scripts` → 落点 *"A broken link cannot hide."*
 
-**不要讲**：八个脚本的名字全列。
+**不要讲**：八个脚本名字全列。
 
 ---
 
-### 13 · FR-012：一句话 → 一次变异 —— 11:30–12:20（D 的王牌）
+### 13 · FR-012：一句话 → 一次变异 —— 12:15–13:05
 
 **要讲清的一件事**：可追溯不是文档里的链接，是**会失败**的链接。
 
-**必须落地的三点**
-1. 需求指向一个函数，覆盖表指向三条测试。
-2. 测试断言具体数字：$14.99 → 75 分。
-3. 变异把 5% 改成 10%，套件红：`assert 50 != 75`。
+**三点**：一函数 / 三条测试断言 75 分 / 变异 5%→10% 让套件红。
 
-**怎么讲**
-- 开场句：*"Take one requirement: the fee is five percent of the price."*
-- 提词：`one function` → `three tests` → `75 cents` → `50 != 75`
-- 落点句：*"That is what traceable means — a link that can fail."*
+**怎么讲**：开场 *"Take one requirement: five percent of the price."* → `one function → three tests → 75 cents` → 停顿 → `assert 50 != 75` → *"That is what traceable means — a link that can fail."*
 
-**不要讲**：定价公式推导。
-
-**动作**：说到 `50 != 75` 时停一下。
+**不要讲**：定价推导。
 
 ---
 
-### 14 · 七道门禁 —— 12:20–13:15
+### 14 · 七道门禁 —— 13:05–14:00
 
-**要讲清的一件事**：七道检查各管一类错误，且 Gate 1 比的是**时间**。
+**要讲清的一件事**：七道检查各管一类错误，Gate 1 比的是**时间**。
 
-**必须落地的三点**
-1. 七道：批准、静态、需求 schema、语义 replay、回归、变异、AI 使用日志。
-2. Gate 1：批准时间必须早于实现提交。
-3. 所以"先写测试后补批准"会被拦。
+**三点**：七道；批准时间必须早于实现提交；所以"先写测试后补批准"会被拦。
 
-**怎么讲**
-- 开场句：*"Seven jobs on every pull request."*
-- 提词：`seven checks` → `approval timestamp` → `before implementation`
-- 落点句：*"A test cannot be approved after it was written."*
+**怎么讲**：开场 *"Seven jobs on every pull request."* → 提词 `seven checks → timestamp → before implementation` → 落点 *"A test cannot be approved after it was written."*
 
-**不要讲**：每道门禁的实现细节。
+**不要讲**：每道门禁的实现。
 
 ---
 
-### 15 · 门禁真的会拦 —— 13:15–14:10
+### 15 · 门禁真的会拦 —— 14:00–14:55
 
 **要讲清的一件事**：配置不是证据，**实测**才是。
 
-**必须落地的三点**
-1. 直推被拒的原文：`push declined due to repository rule violations`。
-2. 一个真实 PR 卡在 **6 of 7**。
-3. 红的是**回归**门，不是批准门。
+**三点**：直推被拒原文；真实 PR 卡在 6 of 7；红的是回归门。
 
-**怎么讲**
-- 开场句：*"Configuration is not evidence — so we measured it."*
-- 提词：`same command` → `6 of 6 required` → `6 of 7 real PR`
-- 落点句：*"The gate that stopped that PR was the regression gate, not the approval gate."*
+**怎么讲**：开场 *"Configuration is not evidence — so we measured it."* → `declined → 6 of 6 → 6 of 7` → 落点 *"The gate that stopped it was the regression gate."*
 
-**不要讲**：GitHub 规则页的各种选项。
+**不要讲**：规则页选项。
 
 ---
 
-### 16 · 规则页与 PR 列表 —— 14:10–14:50
+### 16 · 规则页与 PR 列表 —— 14:55–15:35
 
 **要讲清的一件事**：我们**披露** bypass，也说明文档为什么能直推。
 
-**必须落地的三点**
-1. 六道必需检查，目标是默认分支。
-2. owner 在 bypass 名单——明说，不藏。
-3. `docs/` 不是 Code-Owner 路径 → 免批准，但**必须绿 CI**。
+**三点**：六道必需检查；owner 在 bypass（明说）；`docs/` 免批准但必须绿 CI。
 
-**怎么讲**
-- 开场句：*"Two things worth pointing at."*
-- 提词：`six checks` → `bypass disclosed` → `docs exempt, CI not`
-- 落点句：*"Documentation needs no approval — but it never merges without green CI."*
+**怎么讲**：开场 *"Two things worth pointing at."* → `six checks → bypass disclosed → docs exempt, CI not` → 落点 *"Documentation needs no approval — but never merges without green CI."*
 
 **不要讲**：16 个 PR 逐个介绍。
 
 ---
 
-### 17 · 三个转折 —— 14:50–15:45
+### 17 · 三个转折 —— 15:35–16:30
 
 **要讲清的一件事**：流程的每次改变都是**证据触发**，而且都有代价。
 
-**必须落地的三点**
-1. 假反例 → 变异门（+50 秒/次）。
-2. 0-job → 先数 job。
-3. 规则三处漂移 → 单一来源 + 文档审计。
+**三点**：假反例 → 变异门（+50 秒）；0-job → 先数 job；规则三处漂移 → 单一来源。
 
-**怎么讲**
-- 开场句：*"Three turning points, each triggered by evidence, not by plan."*
-- 提词：`fake counterexamples` → `count the jobs` → `single source of truth` → `cost: 50 seconds`
-- 落点句：*"We kept the expensive one, because its failure mode is silent."*
+**怎么讲**：开场 *"Three turning points, each triggered by evidence."* → `fake counterexamples → count jobs → single source → cost 50s` → 落点 *"We kept the expensive one, because its failure mode is silent."*
 
 **不要讲**：时间线日期。
 
 ---
 
-### 18 · 还不成立的四处 —— 15:45–16:35
+### 18 · 还不成立的四处 —— 16:30–17:20
 
-**要讲清的一件事**：主动列出四件**不成立**的事，并说明为什么不掩饰。
+**要讲清的一件事**：主动列出四件**不成立**的事。
 
-**必须落地的三点**
-1. Gate 1 对 V3 历史红（TD-018），不改时间戳。
-2. monitor：登记 22 条，实际采 2 条。
-3. 语料 5000/25899；5% 是演示口径。
+**三点**：Gate 1 对 V3 历史红（TD-018）；monitor 22 登记 / 2 实采；语料 5000/25899；5% 是演示口径。
 
-**怎么讲**
-- 开场句：*"Now the part most teams skip."*
-- 提词：`red gate` → `2 of 22` → `5000/25899` → `demo fee`
-- 落点句：*"All four are in the debt register, with re-open conditions."*
+**怎么讲**：开场 *"Now the part most teams skip."* → `red gate → 2 of 22 → 5000/25899 → demo fee` → 落点 *"All four are in the debt register, with re-open conditions."*
 
-**不要讲**：辩解。承认即可。
+**不要讲**：辩解。
 
 ---
 
-### 19 · 现场演示 —— 16:35–18:35（D 讲 + D 操作）
+### 19 · 现场演示（D 讲 + D 操作） —— 17:20–19:20
 
 **要讲清的一件事**：同一个场景，**档位不同结果不同**；同一个请求，**第二次不扣费**。
 
-**必须落地的三点**
-1. family 出广告；student 多数被拒，且说得出被哪条规则拦。
-2. $59.99 → 300 分的报价。
-3. 同 `request-id` 再跑：同结果、不二次扣费。
+**三点**：family 出广告 / student 多数被拒并说明原因；$59.99 → 300 分；同 `request-id` 不二次扣费。
 
-**怎么讲**
-- 开场句：*"Two minutes, three commands."*
-- 提词：`family vs student` → `300 cents from 59.99` → `same id, no double charge`
-- 落点句：*"This is the system the report describes, running on the delivered commit."*
+**怎么讲**：开场 *"Two minutes, three commands."* → `family vs student → 300 cents → same id` → 落点 *"This is the system the report describes, on the delivered commit."*
 
 **不要讲**：边敲边解释；先跑完再解释。
 
-**兜底**：命令失败就切 `docs/testing/V3-Demo-Screenshots.md` 的图，别现场 debug。
+---
+
+### 20 · 收尾 —— 19:20–19:50
+
+**要讲清的一件事**：贡献不是推荐器，是**让诚实可被检查**的那套装置。
+
+**三点**：需求不实现 → 构建失败；不变量不可证伪 → 构建失败；测试作者不能读测试 + 门禁公开历史失败。
+
+**怎么讲**：开场 *"Our contribution is not the recommendation engine."* → 提词 `four lines` → 落点 *"It is the arrangement that keeps it honest."*
+
+**不要讲**：新信息。
 
 ---
 
-### 20 · 收尾 —— 18:35–19:10
-
-**要讲清的一件事**：我们的贡献不是推荐器，是**让诚实可被检查**的那套装置。
-
-**必须落地的三点**
-1. 需求不实现 → 构建失败。
-2. 不变量不可证伪 → 构建失败。
-3. 测试作者不能读测试；门禁公开自己的历史失败。
-
-**怎么讲**
-- 开场句：*"Our contribution is not the recommendation engine."*
-- 提词：`four lines on the slide`
-- 落点句：*"It is the arrangement that keeps it honest."*
-
-**不要讲**：新的信息、致谢以外的话。
-
----
-
-## 现场节奏卡（打印这一页就够）
+## 现场节奏卡（打印这一页）
 
 | 页 | 开口第一句（背） | 关键词 | 落点（背） |
 |---|---|---|---|
-| 1 | We built a recommendation engine… | advisor / three rounds | each round triggered by a gap |
-| 2 | Three numbers… | 22+19+20 / 679 / 33 | not written once |
-| 3 | Three rounds, three problems… | constraint / money / credibility | read the last column |
-| 4 | Round two is the cleanest example… | cents / transaction / pay-as-bid | gave up second price |
-| 5 | Round three looks like data. It was not. | schema / not sixth gate / equals V1 | requirements changed |
-| 6 | Two rules made three rounds survivable. | type / four tradeoffs / red gate | wrote down what we lost |
-| 7 | Nine elements, one chain. | closed set / veto / import forbidden | model is not on top |
+| 1 | We built an ad engine — one system, three iterations. | scene in / one ad out | each round added what the last could not |
+| 2 | Round one is small enough to explain in one breath. | 14 ads / pick one / five checks / no_ad | the interesting output is the refusal |
+| 3 | Round two adds money. | cents / relevance×bid / persists / idempotent | charge exactly once |
+| 4 | Round three replaces the toy catalogue. | read-only / top-K / tiers / 5% | data forced grading and price |
+| 5 | We did not write requirements as prose. | V1 closed set / V2 cents / V3 projection | name the function and the test |
+| 6 | This is where the sentence belongs. | closed set / three fields / five checks / import forbidden | no ad, never a wrong ad |
+| 7 | Every round paid for what it added. | no generation / no second price / no RAG | tradeoffs are in the registry |
 | 8 | Three rounds, one codebase. | entry point / ninth element / diff | additive is a diff |
 | 9 | Four roles before the first line. | who / 1.333 / roles not hours | numbers follow roles |
 | 10 | We separated three roles on purpose. | blind / mirror / relaxed assertion | only way is implementation |
@@ -413,5 +358,3 @@
 | 18 | Now the part most teams skip. | red gate / 2 of 22 / 5000 | debt register |
 | 19 | Two minutes, three commands. | family / 300 cents / same id | running on delivered commit |
 | 20 | Our contribution is not the engine. | four lines | arrangement that keeps it honest |
-
-> 用法：**只背这一张**。上台前扫一遍；忘词就看关键词，落点句一定要说出口。
