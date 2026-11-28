@@ -5,7 +5,7 @@
 > **② 需求怎么拆（每轮挑重点，直接对得上功能）**
 > **③ 第一轮设计细讲（这里才引出"AI 是顾问、代码是执行官"，讲怎么约束 AI）**
 > 每页仍是四层：**要讲清的一件事 → 三个落地点 → 怎么讲（开场句/提词/落点句）→ 不要讲**。
-> 时长：20 分钟（A：1–11 页 11:25；D：12–20 页 8:25；19:50 后 Q&A）。
+> 时长：20 分钟（A：1–11 页 11:40；D：12–20 页 8:05；19:45 后 Q&A）。
 > 幻灯片按此顺序重建（本轮先定稿讲稿）。
 
 ---
@@ -18,7 +18,7 @@
 
 ---
 
-## A 部分（第 1–11 页，约 11 分 25 秒）
+## A 部分（第 1–11 页，约 11 分 40 秒）
 
 ### 1 · 封面 —— 0:00–0:30
 
@@ -134,43 +134,53 @@
 
 ---
 
-### 7 · 取舍：每轮都写下了代价 —— 7:30–8:30
+### 7 · 定下来的设计：加了什么约束，舍弃了什么 —— 7:30–8:45
 
-**要讲清的一件事**：三轮都做了取舍，而且把代价**写进了仓库**。
+**要讲清的一件事**：每一轮我们既**加了约束**（让系统更可控），也**舍弃了**一些本来可以做的选择；这些都不是事后解释，而是设计时就写进仓库的。
 
 **必须落地的三点**
-1. V1：放弃生成式文案与检索——只做闭集选择。
-2. V2：放弃次价激励——pay-as-bid 更好解释、更难被策略化。
-3. V3：放弃 RAG 与大部分语料——向量库破坏零依赖与可复现；5000/25899 是分层子集。
+1. **V1 加的约束**：模型只能在闭集里选；合规五步且失败即 `no_ad`；输出只有两种形态；每条请求恰好一条审计。
+   **V1 舍弃**：生成式文案（不可控）、多轮状态、检索（当时没有真实数据）。
+2. **V2 加的约束**：金额只用整数分；预算不变式 `0 ≤ spent ≤ total`；LLM 不得写成交字段；同一 `request-id` 幂等；预算、请求、审计同一事务。
+   **V2 舍弃**：次价（Vickrey）机制、多赢家、免费重试。
+3. **V3 加的约束**：语料只读；投影必须过既有 `AD_SCHEMA`（不扩字段）；候选生成是确定性纯函数；分级是主判据 + 年龄兜底；5% 只出现在一个模块。
+   **V3 舍弃**：RAG、全量语料、改 schema 的捷径、把分级做成第六步。
 
 **怎么讲**
-- 开场句（背）：*"Every round paid for what it added."*
-- 提词：`no generation` → `no second price` → `no RAG` → `subset`
-- 落点句（背）：*"The tradeoffs are in the registry, not in our heads."*
+- 开场句（背）：*"Every round we added constraints — and dropped options we could have taken."*
+- 提词：`V1: closed set, five checks` → `V2: cents, one transaction, LLM out of money` → `V3: read-only, no schema change, one price rule`
+- 落点句（背）：*"Everything we kept has a test; everything we dropped is written down."*
 
-**不要讲**：13 条被否方案逐条列。
+**不要讲**：把"取舍"讲成道歉；不要逐条念 13 条被否方案（那是附录）。
+
+**动作**：每说一条约束，手指向第 6 页的四个约束之一，形成呼应。
 
 ---
 
-### 8 · 三轮，一套代码 —— 8:30–9:15
+### 8 · 架构是怎么演进的 —— 8:45–9:45
 
-**要讲清的一件事**：三轮都是**加法**，第一轮的素材与场景代码没被重写。
+**要讲清的一件事**：三轮下来，架构是**同一张图在长**：盒子在加，箭头方向没变，末端那道门没动。
 
 **必须落地的三点**
-1. V2 是新入口 + 新包；V3 是第九个元素 + 注入策略。
-2. `ads/`、`scene/` 在 V3 没动过，`git diff` 可查。
-3. 不注入 V3 策略时，合规行为与 V1 一致（有测试逐字段比对）。
+1. **V1**：场景 → 规则预筛 → 候选（14 条）→ LLM 建议 → **合规五步** → 渲染 → 审计。
+2. **V2**：在"LLM 建议"和"合规"之间插入**竞价**；账本（预算/幂等）旁挂；审计多一份竞价格局快照。
+3. **V3**：最左加**只读语料** → 投影成 `Ad` → 规则预筛 → 候选（top-K）→ LLM → 竞价 → 合规（分级在主判据内）→ 渲染；**定价**盒从语料连到竞价。
 
 **怎么讲**
-- 开场句（背）：*"Three rounds, one codebase."*
-- 提词：`new entry point` → `ninth element` → `diff` → `equals V1 without policy`
-- 落点句（背）：*"Additive is not a slogan here; it is a diff you can run."*
+- 开场句（背）：*"This is the same diagram growing — not three diagrams."*
+- 提词：`V1: seven boxes` → `V2: insert bidding, attach ledger` → `V3: prepend corpus, attach pricing`
+- 落点句（背）：*"The only thing that never moves is the compliance gate at the end."*
 
-**不要讲**：目录树、包名清单。
+**指着图说的三句话**（每句 5 秒）
+1. 灰色是 V1 就有的盒子——三轮没被改写过。
+2. 橙色是 V2 插入的——它在建议之后、合规之前。
+3. 蓝色是 V3 加在最左边和旁边——语料只读，定价只出一个方向。
+
+**不要讲**：把每个盒子都介绍一遍；观众看得见。
 
 ---
 
-### 9 · 四个角色与贡献 —— 9:15–9:55
+### 9 · 四个角色与贡献 —— 9:45–10:20
 
 **要讲清的一件事**：角色先定，贡献比例后算。
 
@@ -188,7 +198,7 @@
 
 ---
 
-### 10 · 三种角色：写实现的不能读测试 —— 9:55–10:40
+### 10 · 三种角色：写实现的不能读测试 —— 10:20–11:00
 
 **要讲清的一件事**：让测试变绿的唯一合法办法是改实现。
 
@@ -206,7 +216,7 @@
 
 ---
 
-### 11 · agent 犯的错 —— 10:40–11:25
+### 11 · agent 犯的错 —— 11:00–11:40
 
 **要讲清的一件事**：三个失败都**不是读代码**能发现的。
 
@@ -224,9 +234,9 @@
 
 ---
 
-## D 部分（第 12–20 页，约 8 分 25 秒）
+## D 部分（第 12–20 页，约 8 分 5 秒）
 
-### 12 · 可追溯：一条链 —— 11:25–12:15
+### 12 · 可追溯：一条链 —— 11:40–12:30
 
 **要讲清的一件事**：链上每一环由**不同脚本**把守，断一环就构建失败。
 
@@ -238,7 +248,7 @@
 
 ---
 
-### 13 · FR-012：一句话 → 一次变异 —— 12:15–13:05
+### 13 · FR-012：一句话 → 一次变异 —— 12:30–13:20
 
 **要讲清的一件事**：可追溯不是文档里的链接，是**会失败**的链接。
 
@@ -250,7 +260,7 @@
 
 ---
 
-### 14 · 七道门禁 —— 13:05–14:00
+### 14 · 七道门禁 —— 13:20–14:10
 
 **要讲清的一件事**：七道检查各管一类错误，Gate 1 比的是**时间**。
 
@@ -262,7 +272,7 @@
 
 ---
 
-### 15 · 门禁真的会拦 —— 14:00–14:55
+### 15 · 门禁真的会拦 —— 14:10–15:00
 
 **要讲清的一件事**：配置不是证据，**实测**才是。
 
@@ -274,7 +284,7 @@
 
 ---
 
-### 16 · 规则页与 PR 列表 —— 14:55–15:35
+### 16 · 规则页与 PR 列表 —— 15:00–15:35
 
 **要讲清的一件事**：我们**披露** bypass，也说明文档为什么能直推。
 
@@ -286,7 +296,7 @@
 
 ---
 
-### 17 · 三个转折 —— 15:35–16:30
+### 17 · 三个转折 —— 15:35–16:25
 
 **要讲清的一件事**：流程的每次改变都是**证据触发**，而且都有代价。
 
@@ -298,7 +308,7 @@
 
 ---
 
-### 18 · 还不成立的四处 —— 16:30–17:20
+### 18 · 还不成立的四处 —— 16:25–17:10
 
 **要讲清的一件事**：主动列出四件**不成立**的事。
 
@@ -310,7 +320,7 @@
 
 ---
 
-### 19 · 现场演示（D 讲 + D 操作） —— 17:20–19:20
+### 19 · 现场演示（D 讲 + D 操作） —— 17:10–19:10
 
 **要讲清的一件事**：同一个场景，**档位不同结果不同**；同一个请求，**第二次不扣费**。
 
@@ -322,7 +332,7 @@
 
 ---
 
-### 20 · 收尾 —— 19:20–19:50
+### 20 · 收尾 —— 19:10–19:45
 
 **要讲清的一件事**：贡献不是推荐器，是**让诚实可被检查**的那套装置。
 
@@ -344,8 +354,8 @@
 | 4 | Round three replaces the toy catalogue. | read-only / top-K / tiers / 5% | data forced grading and price |
 | 5 | We did not write requirements as prose. | V1 closed set / V2 cents / V3 projection | name the function and the test |
 | 6 | This is where the sentence belongs. | closed set / three fields / five checks / import forbidden | no ad, never a wrong ad |
-| 7 | Every round paid for what it added. | no generation / no second price / no RAG | tradeoffs are in the registry |
-| 8 | Three rounds, one codebase. | entry point / ninth element / diff | additive is a diff |
+| 7 | Every round we added constraints — and dropped options. | V1 closed set / V2 cents / V3 read-only | kept has a test, dropped is written |
+| 8 | This is the same diagram growing. | 7 boxes / insert bidding / prepend corpus | compliance never moves |
 | 9 | Four roles before the first line. | who / 1.333 / roles not hours | numbers follow roles |
 | 10 | We separated three roles on purpose. | blind / mirror / relaxed assertion | only way is implementation |
 | 11 | Three concrete failures. | counterexamples / zero jobs / CRLF | not caught by reading code |
