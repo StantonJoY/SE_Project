@@ -1,284 +1,417 @@
-# 汇报讲稿（20 分钟 · A/D 分工）
+# 讲稿（第二版）：先想清楚，再决定怎么说
 
-> 依据：老师公告的 7 个方面。**幻灯片英文，讲稿英文（现场可直接照读），每页附中文要点。**
-> 时长：20 分钟 = A 讲 1–11 页（约 10:40）+ D 讲 12–20 页（约 8:00）+ Q&A 缓冲。
-> 主线：**不是"最终长什么样"，而是每一轮"为什么改、怎么设计、放弃了什么"。**
+> 第一版是"逐字稿"，读起来顺，但现场只能跟着念。这一版换成**三层**：
+> **① 这页要讲清的一件事 → ② 必须落地的三个点 → ③ 怎么讲（三句话 + 提词）**。
+> 目标：每页只背 **2 句**（开场、落点）+ 记 **3–5 个关键词**，其余靠现场组织。
+> 时长：20 分钟（A：1–11 页 10:40；D：12–20 页 8:00；19:10 后 Q&A）。
+
+---
+
+## 讲之前：三条规矩
+
+1. **一页只讲一件事。** 如果一句话说不清这页要讲什么，这页就该拆或该删。
+2. **每页三句话：断言 → 证据 → 代价。** 断言是观点，证据是数字/文件/截图，代价是我们放弃了什么。
+   只讲断言 = 空话；只讲证据 = 念稿；加上代价 = 可信。
+3. **不念幻灯片。** 观众会自己读。你念的是幻灯片**没有写**的那句因果。
+
+**每页的记法**：开场句（背）→ 关键词（看提示卡）→ 落点句（背）。中间允许自由发挥。
 
 ---
 
 ## A 部分（第 1–11 页，约 10 分 40 秒）
 
-### 1. 封面 · 0:00–0:30
+### 1 · 封面 —— 0:00–0:30
 
-**Say:** Good afternoon. We are group 26. The engine is ours, but the story we want to tell is how
-three rounds of requirements changed it — each round triggered by something the previous round
-could not do.
+**要讲清的一件事**：这不是"我们做了个推荐系统"，而是"三轮需求把系统改成了现在这样"。
 
-**中文：** 开场就把主线抛出来：三轮迭代，每轮都由上一轮做不到的事触发。
+**必须落地的三点**
+1. 一句话主张：AI 是顾问，代码是执行官。
+2. 三轮、三个触发（不展开）。
+3. 我们四个人。
 
----
+**怎么讲**
+- 开场句（背）：*"We built a recommendation engine — but the story is how three rounds of requirements changed it."*
+- 提词：`advisor / executive` → `three rounds` → `four of us`
+- 落点句（背）：*"Each round was triggered by something the previous round could not do."*
 
-### 2. 三个数字 · 0:30–1:15
-
-**Say:** Three numbers. **61** requirements across three rounds — 22, 19, 20 — and none deleted.
-**679** tests, because every round re-runs all previous suites. **33** mutation injections that
-prove those tests can fail. The interesting number is 61: requirements were not written once;
-each round added a slice, and the previous slices stayed in force.
-
-**中文：** 强调 22/19/20 是累加、不是替换。
+**不要讲**：功能列表、技术栈、"我们很努力"。
 
 ---
 
-### 3. 三轮，三个不同的问题 · 1:15–3:00
+### 2 · 三个数字 —— 0:30–1:15
 
-**Say:** Here they are side by side. **V1** had to prove an AI component could be constrained at
-all — so we chose seven elements, a closed candidate set, a five-step compliance gate, and fourteen
-hand-written ads. **V2** came from a gap: recommendations were free — no budget, no competition,
-no persistence — so we added an auction, a ledger and idempotency, and moved the AI's role from
-"chooses" to "advises". **V3** came from credibility: fourteen hand-written ads made every
-recommendation a toy, so we added a real corpus, content grading and pricing.
-Read the last column, not the middle one: each round had to say what it gave up.
+**要讲清的一件事**：61 不是一次写完的，是 22 + 19 + 20 **累加**，而且一条没删。
 
-**中文：** 全场最重要的一页。先横着讲三轮，再竖着指"放弃"那一列；不要逐个展开细节。
+**必须落地的三点**
+1. 61 条需求 / 679 个测试 / 33 条变异。
+2. 679 的来源：每轮都把上一轮的测试全跑一遍。
+3. 33 的意义：覆盖率说明代码跑过，变异说明断言会疼。
 
-**Show:** 表格第 4 列（What we gave up）。
+**怎么讲**
+- 开场句：*"Three numbers — and one of them matters more than it looks."*
+- 提词：`61 = 22+19+20` → `679 re-runs everything` → `33 = can fail`
+- 落点句：*"Requirements were not written once; each round added a slice, and the old slices stayed in force."*
 
----
-
-### 4. 第二轮：竞价把什么写进了需求 · 3:00–4:20
-
-**Say:** Round two is the clearest example of design following requirements. The trigger was a
-gap, not a feature request: V1 had no notion of money. The requirement said "one winner, budgets
-persist, no double charge". That forced four design decisions. Money as **integer cents**, because
-floating point in a ledger is a bug waiting to happen. **One transaction** for budget, request and
-audit, because partial writes are how you get free ads. **Pay-as-bid, not Vickrey** — second price
-is theoretically better and practically harder to explain and easy to game. And compliance runs
-**after** the auction: the money is computed before the veto, committed after it.
-What we gave up: second-price incentives, and free retries.
-
-**中文：** 这是"需求 → 设计"最典型的例子，四个决定各一句，最后点"放弃"。
+**不要讲**：每条需求的细节、测试框架选型。
 
 ---
 
-### 5. 第三轮：真实数据改的是需求，不只是数据 · 4:20–5:45
+### 3 · 三轮对照表 —— 1:15–3:00（本场最重要的一页）
 
-**Say:** Round three looks like "plug in a dataset". It was not. A read-only corpus with 25,899
-rows, a deterministic top-K, and content grading — because the corpus contains violent content that
-the original 14 ads never had. The constraint was that the `Ad` schema must not change, so the extra
-facts travel in a side channel. Grading lives **inside** the existing scene step, not as a sixth
-gate, so the compliance chain keeps its five steps. And with no policy injected, compliance behaves
-exactly as V1 — there is a test that compares both runs field by field.
-What we gave up: RAG, four-fifths of the corpus, and real billing.
+**要讲清的一件事**：三轮解决的是**三个不同的问题**，不是一个问题的三次优化。
 
-**中文：** 三个"不是"：不是换数据；不是加第六步；不是改 schema。然后说放弃。
+**必须落地的三点**
+1. V1 的问题：AI 组件能不能被约束？（→ 闭集 + 五步合规 + 14 条手写广告）
+2. V2 的问题：推荐是免费的，没有预算、没有竞争、不持久。（→ 竞价 + 账本 + 幂等）
+3. V3 的问题：14 条手写广告让推荐像玩具。（→ 真实语料 + 内容分级 + 定价）
 
----
+**怎么讲**
+- 开场句：*"Three rounds, three different problems — and one column nobody likes to read."*
+- 提词（横着走）：`V1 constraint` → `V2 money` → `V3 credibility`
+- 然后竖着指最右列：`gave up: retrieval / second price / RAG`
+- 落点句：*"Each round had to say what it gave up. Read the last column."*
 
-### 6. 每轮都必须可校验，并且说出代价 · 5:45–6:45
+**不要讲**：逐行念表格；不要解释"我们很忙"。
 
-**Say:** Two rules made three rounds possible. First, type decides what else must be written:
-a functional requirement names the symbol, an invariant names a fallback, a quality requirement
-carries a metric. Second, every round publishes its losses — four tradeoffs sit in the registry
-next to the requirements they constrain. The one I want to point at is the last: Gate 1 is red for
-the V3 history, and we did not backdate a timestamp to make it green.
-
-**中文：** 把"取舍"从口头承诺变成登记表条目；最后一行是为后面第 18 页埋的伏笔。
+**动作**：手指（或激光笔）在最后一列停留 2 秒。
 
 ---
 
-### 7. 一条权威链 · 6:45–7:45
+### 4 · 第二轮：竞价 → 需求 —— 3:00–4:20
 
-**Say:** Nine elements, one chain. A request is sanitised before it reaches the model, the model may
-only choose inside a closed candidate set, and compliance runs after the model and can veto it.
-`selector/` is structurally forbidden to import `compliance/` — that dependency would invert the
-authority boundary.
+**要讲清的一件事**：一个需求（预算必须持久、不能重复扣费）**逼出**了四个设计决定。
 
-**中文：** 只讲顺序和"结构上禁止"，不列模块。
+**必须落地的三点**
+1. 整数分：账本里不出现浮点。
+2. 单事务：预算 + 请求 + 审计一起写，避免"半扣费"。
+3. pay-as-bid 而非 Vickrey；合规在竞价**之后**（先算钱，后否决）。
 
----
+**怎么讲**
+- 开场句：*"Round two is the cleanest example of requirement forcing design."*
+- 提词：`integer cents` → `one transaction` → `pay-as-bid` → `compliance after auction`
+- 落点句：*"We gave up second-price incentives because they are hard to explain and easy to game."*
 
-### 8. 三轮，一套代码：只扩展，不替换 · 7:45–8:30
-
-**Say:** Each round had to be additive. V2 arrived as a new entry point and package; V3 as a ninth
-element plus an injected policy. `ads/` and `scene/` were not touched in V3 — you can check with
-`git diff`.
-
-**中文：** 关键词是"增量"和"可验证"（git diff）。
+**不要讲**：竞价算法细节、SQLite 语法、覆盖率数字。
 
 ---
 
-### 9. 四个角色 · 8:30–9:10
+### 5 · 第三轮：真实数据改的是需求 —— 4:20–5:45
 
-**Say:** Four roles were fixed before the first line of code. I owned direction, process artifacts
-and the V1/V3 implementation; Yuebin architecture review; Qiyan the V2 auction and integration;
-Zhechun independent testing and evidence. Contribution is 33.33% for me and 22.22% each — agreed
-in a team meeting from roles and artifacts, not hours.
+**要讲清的一件事**：接语料不是"换数据"，是**三条不能动的约束**逼出的新需求。
 
-**中文：** 一人一句 + 一句"依据"。
+**必须落地的三点**
+1. `Ad` schema 不变 → 额外事实走旁路。
+2. 不加第六步 → 分级放进既有场景步。
+3. `policy=None` 时合规与 V1 **逐位一致**（有测试逐字段比对）。
 
----
+**怎么讲**
+- 开场句：*"Round three looks like plugging in a dataset. It was not."*
+- 提词：`schema unchanged` → `not a sixth gate` → `policy=None equals V1`
+- 落点句：*"The corpus changed the requirements, not just the data."*
 
-### 10. 三种角色：写实现的不能读测试 · 9:10–9:55
-
-**Say:** We separated three roles on purpose. BUILD writes `src/` and must not read `tests/`.
-TESTER is the mirror image. VERIFY reads everything and writes only reports. The reason is a
-failure we hit: an agent asked to fix a red test relaxed the assertion.
-
-**中文：** 讲"为什么"，不要讲"我们很严格"。
+**不要讲**：语料字段、Steam API、抽样算法。
 
 ---
 
-### 11. agent 犯的错 · 9:55–10:40
+### 6 · 可校验 + 四条取舍 —— 5:45–6:45
 
-**Say:** Three concrete failures. The first mutation run found four counterexamples that could not
-fail. CI reported success seven times while running zero jobs. And our manifest hashed files with
-Windows line endings, so a Linux checkout disagreed. None of these were found by reading the code.
+**要讲清的一件事**：每轮都必须**可校验**，并且**公开代价**。
 
-**中文：** 三个错各一句，收尾"读代码发现不了"。
+**必须落地的三点**
+1. 类型决定必填：功能→符号；不变量→兜底；质量→指标。
+2. 四条取舍写在注册表里，不是口头承诺。
+3. 最后一条：Gate 1 对 V3 历史是红的，我们没改时间戳。
 
-**过渡:** D will take you through traceability, the gates, and what we changed.
+**怎么讲**
+- 开场句：*"Two rules made three rounds survivable."*
+- 提词：`type → required fields` → `four tradeoffs in the registry` → `red gate, not hidden`
+- 落点句：*"We wrote down what we lost — including a gate we could have painted green."*
+
+**不要讲**：MoSCoW 定义、schema 字段名。
+
+---
+
+### 7 · 一条权威链 —— 6:45–7:45
+
+**要讲清的一件事**：模型在链**里面**，不在链**上面**。
+
+**必须落地的三点**
+1. 顺序：sanitize → 闭集 → 建议 → 合规 → 渲染 → 审计。
+2. 合规在模型之后，且可以否决。
+3. `selector/` 结构上**禁止** import `compliance/`。
+
+**怎么讲**
+- 开场句：*"Nine elements, one chain — and the model is not on top."*
+- 提词：`closed set` → `compliance vetoes` → `import forbidden`
+- 落点句：*"The dependency would invert the authority boundary, so the build forbids it."*
+
+**不要讲**：九个元素逐个介绍。
+
+---
+
+### 8 · 只扩展，不替换 —— 7:45–8:30
+
+**要讲清的一件事**：三轮都在**同一套代码**上做加法，基线文件没被重写。
+
+**必须落地的三点**
+1. V2 是新入口 + 新包；V3 是第九个元素 + 注入策略。
+2. `ads/`、`scene/` 在 V3 没动过。
+3. 可验证：`git diff`。
+
+**怎么讲**
+- 开场句：*"Three rounds, one codebase."*
+- 提词：`new entry point` → `ninth element` → `git diff proves it`
+- 落点句：*"Additive is not a slogan here; it is a diff you can run."*
+
+**不要讲**：目录树。
+
+---
+
+### 9 · 四个角色 —— 8:30–9:10
+
+**要讲清的一件事**：角色**先定**，数字**后算**——所以贡献比例不是事后编的。
+
+**必须落地的三点**
+1. 四人的职责各一句。
+2. 1.333 / 0.889 ×3，平均 1.000。
+3. 依据：角色 + 交付物对照，团队会议确认，不用工时。
+
+**怎么讲**
+- 开场句：*"Four roles fixed before the first line of code."*
+- 提词：`who owned what` → `1.333 vs 0.889` → `roles, not hours`
+- 落点句：*"The numbers follow the roles, not the other way round."*
+
+**不要讲**：自评内容、谁加班多。
+
+---
+
+### 10 · 三种角色：盲测 —— 9:10–9:55
+
+**要讲清的一件事**：让测试变绿的**唯一合法办法**是改实现。
+
+**必须落地的三点**
+1. BUILD 写 `src/`，不许读 `tests/`；TESTER 反过来。
+2. 原因是一个真实事故：agent 把断言改松了。
+3. 结果：测试成了独立的证伪工具。
+
+**怎么讲**
+- 开场句：*"We separated three roles on purpose — because of a failure we actually hit."*
+- 提词：`builder blind` → `tester mirror` → `assertion was relaxed`
+- 落点句：*"After the split, the only way to turn a test green is to change the implementation."*
+
+**不要讲**：三角色的课程出处。
+
+---
+
+### 11 · agent 犯的错 —— 9:55–10:40
+
+**要讲清的一件事**：三个失败都**不是读代码**能发现的。
+
+**必须落地的三点**
+1. 四条"反例"怎么改都绿。
+2. CI 显示成功 7 次，实际 0 个 job。
+3. 清单哈希在 CRLF 上算的，Linux 上对不上。
+
+**怎么讲**
+- 开场句：*"Three concrete failures. None of them were caught by reading code."*
+- 提词：`decorative counterexamples` → `zero jobs, green badge` → `CRLF hashes`
+- 落点句（交接）：*"D will take you through what we built to catch this — traceability, gates, and what we changed."*
+
+**不要讲**：修复细节（第 17 页再讲）。
 
 ---
 
 ## D 部分（第 12–20 页，约 8 分钟）
 
-### 12. 可追溯：一条链（D 接手） · 10:40–11:30
+### 12 · 可追溯：一条链 —— 10:40–11:30
 
-**Say:** Everything traces through one chain: requirement → trace matrix → coverage map → test →
-mutation. Eight scripts each own one link, so a single broken link cannot hide. A requirement
-pointing at a deleted symbol fails the build.
+**要讲清的一件事**：链上每一环由**不同脚本**把守，断一环就构建失败。
 
-**中文：** 强调"每一环由不同脚本把守"。
+**必须落地的三点**
+1. 需求 → 矩阵 → 覆盖表 → 测试 → 变异。
+2. 八个脚本各管一环。
+3. 指向已删除符号的需求会让构建失败。
 
----
+**怎么讲**
+- 开场句：*"Everything traces through one chain."*
+- 提词：`matrix` → `coverage map` → `eight scripts` → `fails the build`
+- 落点句：*"A broken link cannot hide, because eight different checks would each catch it."*
 
-### 13. FR-012：从一句话到一次变异 · 11:30–12:20
-
-**Say:** Take FR-012, "the fee is 5% of the price". The registry points at one function; the
-coverage map names three tests that assert numbers — $14.99 becomes 75 cents. And a mutation
-replaces 5% with 10%: the suite goes red with `assert 50 != 75`. Traceable means a link that can
-fail.
-
-**中文：** 全场最有说服力的一段，慢讲。
+**不要讲**：八个脚本的名字全列。
 
 ---
 
-### 14. 七道门禁 · 12:20–13:15
+### 13 · FR-012：一句话 → 一次变异 —— 11:30–12:20（D 的王牌）
 
-**Say:** Seven jobs on every pull request: test approval, static analysis, requirements schema,
-semantic replay, full regression, mutation verification, AI-use log. Gate 1 is the unusual one —
-it compares the approval timestamp with the earliest implementation commit, so a test cannot be
-approved after it was written.
+**要讲清的一件事**：可追溯不是文档里的链接，是**会失败**的链接。
 
-**中文：** 七道各半句，重点解释 Gate 1 的时序判定。
+**必须落地的三点**
+1. 需求指向一个函数，覆盖表指向三条测试。
+2. 测试断言具体数字：$14.99 → 75 分。
+3. 变异把 5% 改成 10%，套件红：`assert 50 != 75`。
 
----
+**怎么讲**
+- 开场句：*"Take one requirement: the fee is five percent of the price."*
+- 提词：`one function` → `three tests` → `75 cents` → `50 != 75`
+- 落点句：*"That is what traceable means — a link that can fail."*
 
-### 15. 门禁真的会拦 · 13:15–14:10
+**不要讲**：定价公式推导。
 
-**Say:** Configuration is not evidence, so we measured it. This is a direct push being rejected:
-`push declined due to repository rule violations`, six required checks. And the checks popover shows
-a real pull request at **6 of 7** — regression red, so it cannot merge. Note which gate is red: not
-the approval gate, the regression gate.
-
-**中文：** 讲完主动说 bypass 的取舍（下一张）。
-
-**Show:** `evidence/v3/v3-20261125-github-gates/{1,2,3}.png`
+**动作**：说到 `50 != 75` 时停一下。
 
 ---
 
-### 16. 规则页与 PR 列表 · 14:10–14:50
+### 14 · 七道门禁 —— 12:20–13:15
 
-**Say:** Two things to point at. The ruleset requires six checks on the default branch, and the
-owner sits on the bypass list — disclosed, not hidden. The PR list shows sixteen merged and two
-open, both at six of seven. The consequence is in the bottom line: `docs/` is not a Code-Owner path,
-so documentation needs no approval — but never merges without green CI.
+**要讲清的一件事**：七道检查各管一类错误，且 Gate 1 比的是**时间**。
 
-**中文：** 诚实披露 bypass；把"文档免审但必须过 CI"讲清楚。
+**必须落地的三点**
+1. 七道：批准、静态、需求 schema、语义 replay、回归、变异、AI 使用日志。
+2. Gate 1：批准时间必须早于实现提交。
+3. 所以"先写测试后补批准"会被拦。
 
----
+**怎么讲**
+- 开场句：*"Seven jobs on every pull request."*
+- 提词：`seven checks` → `approval timestamp` → `before implementation`
+- 落点句：*"A test cannot be approved after it was written."*
 
-### 17. 三个转折 · 14:50–15:45
-
-**Say:** Three things changed how we worked. Four decorative counterexamples turned mutation
-verification into a blocking gate. The zero-job incident made "count the jobs" step one of any CI
-investigation. And the same rule in three places forced a single source of truth plus a
-documentation audit. Each change cost something — mutation adds about 50 seconds per run — and we
-kept it because its failure mode is silent.
-
-**中文：** 每个转折一句"触发 → 改动 → 代价"。
+**不要讲**：每道门禁的实现细节。
 
 ---
 
-### 18. 还不成立的地方 · 15:45–16:35
+### 15 · 门禁真的会拦 —— 13:15–14:10
 
-**Say:** Four things do not hold. Gate 1 is red for the V3 history — we recorded the gap instead of
-backdating. Monitoring: 22 metrics registered, 2 collected. Corpus: 5,000 of 25,899 rows. And the
-5% fee is a demo rule with no reconciliation. All four are in the debt register with re-open
-conditions.
+**要讲清的一件事**：配置不是证据，**实测**才是。
 
-**中文：** 主动承认，承接第 6 页的伏笔。
+**必须落地的三点**
+1. 直推被拒的原文：`push declined due to repository rule violations`。
+2. 一个真实 PR 卡在 **6 of 7**。
+3. 红的是**回归**门，不是批准门。
 
----
+**怎么讲**
+- 开场句：*"Configuration is not evidence — so we measured it."*
+- 提词：`same command` → `6 of 6 required` → `6 of 7 real PR`
+- 落点句：*"The gate that stopped that PR was the regression gate, not the approval gate."*
 
-### 19. 现场演示（D 讲 + D 操作） · 16:35–18:35
-
-**Say:** Two minutes, three commands. First the same scene with two audience tags — the family tier
-returns an ad, the student tier rejects most candidates and names the blocked label. Then the V2
-path: a 300-cent bid from a $59.99 game, and a repeated request id that returns the same result
-without charging twice.
-
-**中文：** 自己操作、自己讲解；先跑再解释；准备好备用截图。
-
-**底部一句:** Before I hand back — this is the same system the report describes, running on the
-delivered commit.
+**不要讲**：GitHub 规则页的各种选项。
 
 ---
 
-### 20. 收尾（D） · 18:35–19:10
+### 16 · 规则页与 PR 列表 —— 14:10–14:50
 
-**Say:** Our contribution is not the recommendation engine. It is the arrangement that keeps it
-honest: requirements that fail the build when unimplemented, invariants that fail the build when
-unfalsifiable, tests the implementation author may not read, and a gate that reports its own
-historical failure.
+**要讲清的一件事**：我们**披露** bypass，也说明文档为什么能直推。
 
-**中文：** 收尾回到开头那句话，不再加新信息。
+**必须落地的三点**
+1. 六道必需检查，目标是默认分支。
+2. owner 在 bypass 名单——明说，不藏。
+3. `docs/` 不是 Code-Owner 路径 → 免批准，但**必须绿 CI**。
 
----
+**怎么讲**
+- 开场句：*"Two things worth pointing at."*
+- 提词：`six checks` → `bypass disclosed` → `docs exempt, CI not`
+- 落点句：*"Documentation needs no approval — but it never merges without green CI."*
 
-## Q&A 预演（19:10–20:00 缓冲 + 提问）
-
-| 问题 | 30 秒答案 |
-|---|---|
-| 为什么第二轮不做次价（Vickrey）？ | 理论更优但难解释、易被策略化；pay-as-bid 可解释、可审计、无策略空间 |
-| V3 为什么不改 Ad schema？ | 改 schema 会触碰 V1/V2 的契约与全部既有测试；旁路 facts 让 V1 代码零改动 |
-| 内容分级为什么不做第六步？ | 第五步已握有场景与品类；加第六步会让"五步"契约与 36 条不变量全部重写 |
-| Gate 1 为什么红？ | V3 测试写于 11-17，具名批准只能之后作出；保留缺口（TD-018），TA-0005 建前向机制 |
-| 为什么不用 RAG？ | 向量库破坏零依赖与可复现；13 条被否方案在 `option-ledger.md` |
-| 怎么证明测试有效？ | 变异 33/33；第一次跑抓出 4 条"怎么改都绿"的假反例 |
-| 5% 有依据吗？ | 演示口径、无对账；真实计费引入税/退款/币种三条失败路径 |
-| 贡献怎么算的？ | 角色先定 + 交付物对照 + 团队会议确认；平均 1.0 |
-| 如果多两周？ | 统一两套 token 估算；接真实计费；monitor 全覆盖；Gate 1 全绿 |
+**不要讲**：16 个 PR 逐个介绍。
 
 ---
 
-## 讲者分工速查
+### 17 · 三个转折 —— 14:50–15:45
 
-| 页 | 内容 | 讲者 | 累计时间 |
+**要讲清的一件事**：流程的每次改变都是**证据触发**，而且都有代价。
+
+**必须落地的三点**
+1. 假反例 → 变异门（+50 秒/次）。
+2. 0-job → 先数 job。
+3. 规则三处漂移 → 单一来源 + 文档审计。
+
+**怎么讲**
+- 开场句：*"Three turning points, each triggered by evidence, not by plan."*
+- 提词：`fake counterexamples` → `count the jobs` → `single source of truth` → `cost: 50 seconds`
+- 落点句：*"We kept the expensive one, because its failure mode is silent."*
+
+**不要讲**：时间线日期。
+
+---
+
+### 18 · 还不成立的四处 —— 15:45–16:35
+
+**要讲清的一件事**：主动列出四件**不成立**的事，并说明为什么不掩饰。
+
+**必须落地的三点**
+1. Gate 1 对 V3 历史红（TD-018），不改时间戳。
+2. monitor：登记 22 条，实际采 2 条。
+3. 语料 5000/25899；5% 是演示口径。
+
+**怎么讲**
+- 开场句：*"Now the part most teams skip."*
+- 提词：`red gate` → `2 of 22` → `5000/25899` → `demo fee`
+- 落点句：*"All four are in the debt register, with re-open conditions."*
+
+**不要讲**：辩解。承认即可。
+
+---
+
+### 19 · 现场演示 —— 16:35–18:35（D 讲 + D 操作）
+
+**要讲清的一件事**：同一个场景，**档位不同结果不同**；同一个请求，**第二次不扣费**。
+
+**必须落地的三点**
+1. family 出广告；student 多数被拒，且说得出被哪条规则拦。
+2. $59.99 → 300 分的报价。
+3. 同 `request-id` 再跑：同结果、不二次扣费。
+
+**怎么讲**
+- 开场句：*"Two minutes, three commands."*
+- 提词：`family vs student` → `300 cents from 59.99` → `same id, no double charge`
+- 落点句：*"This is the system the report describes, running on the delivered commit."*
+
+**不要讲**：边敲边解释；先跑完再解释。
+
+**兜底**：命令失败就切 `docs/testing/V3-Demo-Screenshots.md` 的图，别现场 debug。
+
+---
+
+### 20 · 收尾 —— 18:35–19:10
+
+**要讲清的一件事**：我们的贡献不是推荐器，是**让诚实可被检查**的那套装置。
+
+**必须落地的三点**
+1. 需求不实现 → 构建失败。
+2. 不变量不可证伪 → 构建失败。
+3. 测试作者不能读测试；门禁公开自己的历史失败。
+
+**怎么讲**
+- 开场句：*"Our contribution is not the recommendation engine."*
+- 提词：`four lines on the slide`
+- 落点句：*"It is the arrangement that keeps it honest."*
+
+**不要讲**：新的信息、致谢以外的话。
+
+---
+
+## 现场节奏卡（打印这一页就够）
+
+| 页 | 开口第一句（背） | 关键词 | 落点（背） |
 |---|---|---|---|
-| 1–2 | 主张 + 三个数字 | A | 1:15 |
-| 3 | 三轮对照表（迭代动因） | A | 3:00 |
-| 4 | 第二轮：竞价 → 需求 | A | 4:20 |
-| 5 | 第三轮：真实数据 → 需求 | A | 5:45 |
-| 6 | 可校验 + 四条取舍 | A | 6:45 |
-| 7–8 | 权威链 + 只扩展不替换 | A | 8:30 |
-| 9 | 团队与贡献 | A | 9:10 |
-| 10–11 | 三种角色 + agent 的错 | A | 10:40 |
-| **12–16** | **可追溯 / FR-012 / 七门禁 / 实测拦截 / 规则页（D 接手）** | **D** | 14:50 |
-| 17–18 | 三个转折 + 仍不成立 | D | 16:35 |
-| 19 | 现场演示（讲解 + 操作） | D | 18:35 |
-| 20 | 收尾 | D | 19:10 |
-| — | Q&A | 全员 | 20:00+ |
+| 1 | We built a recommendation engine… | advisor / three rounds | each round triggered by a gap |
+| 2 | Three numbers… | 22+19+20 / 679 / 33 | not written once |
+| 3 | Three rounds, three problems… | constraint / money / credibility | read the last column |
+| 4 | Round two is the cleanest example… | cents / transaction / pay-as-bid | gave up second price |
+| 5 | Round three looks like data. It was not. | schema / not sixth gate / equals V1 | requirements changed |
+| 6 | Two rules made three rounds survivable. | type / four tradeoffs / red gate | wrote down what we lost |
+| 7 | Nine elements, one chain. | closed set / veto / import forbidden | model is not on top |
+| 8 | Three rounds, one codebase. | entry point / ninth element / diff | additive is a diff |
+| 9 | Four roles before the first line. | who / 1.333 / roles not hours | numbers follow roles |
+| 10 | We separated three roles on purpose. | blind / mirror / relaxed assertion | only way is implementation |
+| 11 | Three concrete failures. | counterexamples / zero jobs / CRLF | not caught by reading code |
+| 12 | Everything traces through one chain. | matrix / eight scripts | broken link fails build |
+| 13 | Take one requirement: five percent. | one function / 75 cents | 50 != 75 |
+| 14 | Seven jobs on every PR. | seven / timestamp / before | cannot approve after |
+| 15 | Configuration is not evidence. | declined / 6 of 6 / 6 of 7 | regression gate |
+| 16 | Two things worth pointing at. | six checks / bypass / docs | no approval, but CI |
+| 17 | Three turning points. | fake / count jobs / single source | kept the expensive one |
+| 18 | Now the part most teams skip. | red gate / 2 of 22 / 5000 | debt register |
+| 19 | Two minutes, three commands. | family / 300 cents / same id | running on delivered commit |
+| 20 | Our contribution is not the engine. | four lines | arrangement that keeps it honest |
 
-> 交接点固定在**第 12 页**：A 讲完第 11 页说 “D will take you through traceability, the gates,
-> and what we changed.” 此后到结束全部由 D 承担。
+> 用法：**只背这一张**。上台前扫一遍；忘词就看关键词，落点句一定要说出口。
