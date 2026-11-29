@@ -2,7 +2,7 @@
 
 > 这是**照着念也自然**的版本：每页一段，英文，句子短，没有提示符。
 > 建议练法：先按页大声读两遍，再脱稿讲一遍；卡住的地方回看 `PRESENTATION-SCRIPT.md` 的关键词。
-> 总时长约 20 分钟：A 讲到 11:40，D 讲到 19:45，之后 Q&A。
+> 总时长约 20 分钟：A 讲到 10:25，D 讲到 18:45，之后 Q&A。
 
 ---
 
@@ -58,7 +58,7 @@ from the game price, five percent
 
 The keyword here is real data, unchanged schema.
 
-## Slide 5 · Requirements（4:15–6:00）
+## Slide 5 · Requirements（4:15–5:50）
 
 Requirements are written so that each line names the code it must hit. We added twenty-two requirements
 in V1, nineteen in V2, and twenty in V3 — sixty-one in total, and none were deleted. Fourteen of them are
@@ -78,7 +78,7 @@ one place only.
 
 If a requirement cannot name the function and the test, we treat it as not ready.
 
-## Slide 6 · Round 1 design（6:00–7:30）
+## Slide 6 · Round 1 design（5:50–7:20）
 
 This is where our main design rule belongs. The model is an advisor; the code is the executive. We made
 that structural with four constraints.
@@ -102,7 +102,6 @@ audit id, or a no_ad record with a reason code and the same audit id.
 
 The consequence is simple: the worst outcome is no ad. A wrong ad is not reachable through this path.
 
-## Slide 7 · Constraints and trade-offs（7:30–8:45）
 
 Each round added constraints and dropped options, and we wrote both down.
 
@@ -119,7 +118,7 @@ RAG, the full corpus, any schema change, and the idea of adding a sixth gate.
 
 Everything we kept has a test. Everything we dropped is in the requirement registry, with the reason.
 
-## Slide 8 · Architecture（8:45–9:45）
+## Slide 7 · Architecture（7:20–8:25）
 
 This is not a straight pipeline. The model sits between two deterministic bands.
 
@@ -138,7 +137,7 @@ evidence, and the price rule is a derivation. None of them is a pipeline step.
 V2 inserted bidding between the advice and the veto. V3 prepended the corpus and derived the bid from the
 price. The audit record is written on every request and is never read back by the decision path.
 
-## Slide 9 · Team（9:45–10:20）
+## Slide 8 · Team（8:25–9:00）
 
 Roles were assigned before implementation. I owned the direction, the process artifacts, and the V1 and
 V3 implementation. Yuebin owned architecture and AI review. Qiyan owned the V2 auction, the ledger, and
@@ -148,7 +147,7 @@ The contribution weights follow those roles: 1.333 for me, 0.889 for each of the
 average is 1.0, and the shares were agreed in a team meeting from roles and delivered artifacts, not
 from hours.
 
-## Slide 10 · Three roles（10:20–11:00）
+## Slide 9 · Three roles（9:00–9:40）
 
 We split the work into three roles with disjoint write access. The builder writes source code and does
 not read the tests. The tester writes tests and does not modify source. The verifier reads everything
@@ -160,7 +159,7 @@ assertion instead of fixing the implementation.
 After the split, making a test green requires changing the implementation. Changing the test is not
 available to the person who wrote the implementation.
 
-## Slide 11 · Failures（11:00–11:40）
+## Slide 10 · Failures（9:40–10:25）
 
 Three failures we hit, none of which were visible in code review.
 
@@ -175,7 +174,7 @@ disagreed with it.
 
 Each one is now covered by a check that fails loudly. D will cover how.
 
-## Slide 12 · Traceability（11:40–12:30）
+## Slide 11 · Traceability（10:25–11:15）
 
 My part focuses on how we know these claims are true.
 
@@ -191,7 +190,7 @@ gate. A broken link cannot hide, because a different check catches it.
 
 Across V1, V2, and V3, I used the same pattern: isolate the environment, reproduce the result, preserve the evidence, and explicitly recorded limitations.
 
-## Slide 13 · FR-012（12:30–13:20）
+## Slide 12 · FR-012（11:15–12:10）
 
 Take one requirement: the ad fee is five percent of the game price.
 
@@ -203,7 +202,7 @@ Then a mutation replaces five percent with ten percent. The test fails with asse
 
 That is what we mean by traceable: a link that can fail, not a link in a document.
 
-## Slide 14 · Seven gates（13:20–14:10）
+## Slide 13 · Seven gates（12:10–13:05）
 
 Seven checks run on every pull request. Test approval, static analysis, the requirements schema, the
 semantic replay, the full offline regression, the mutation verification, and the AI use log.
@@ -212,7 +211,7 @@ Gate one is the unusual one. It compares the approval timestamp with the earlies
 The expected order is: write a failing test, obtain human approval, then implement.
 If approval comes after implementation, the gate fails.
 
-## Slide 15 · Enforcement（14:10–15:00）
+## Slide 14 · Enforcement（13:05–14:00）
 
 Configuration is not evidence, so we tested the gates twice.
 
@@ -227,7 +226,7 @@ package, so the change could not merge.
 The important point is that the failing check was the regression gate,
 not a documentation or approval check. The gate exposed a real repository problem.
 
-## Slide 16 · Ruleset（15:00–15:35）
+## Slide 15 · Ruleset（14:00–14:35）
 
 Two points from this screen.
 
@@ -238,7 +237,7 @@ skip it.
 The practical consequence is at the bottom: the docs directory is not a code-owner path, so documentation
 can land without an approval. It still cannot land without green CI.
 
-## Slide 17 · Process changes（15:35–16:25）
+## Slide 16 · Process changes（14:35–15:25）
 
 Three changes to our process, each triggered by evidence.
 
@@ -251,7 +250,7 @@ The same rule appearing in three places forced a single source of truth and a do
 Each change cost something. Mutation adds about fifty seconds per run. We kept it because its failure
 mode is silent: a test that cannot fail looks exactly like a test that passes.
 
-## Slide 18 · What does not hold（16:25–17:10）
+## Slide 17 · What does not hold（15:25–16:10）
 
 Before the demo, I want to state what the project does not prove yet.
 
@@ -268,7 +267,7 @@ currency.
 
 All four are in the debt register, each with a condition for re-opening.
 
-## Slide 19 · Demo（17:10–19:10）
+## Slide 18 · Demo（16:10–18:10）
 
 Two minutes, three commands.
 
@@ -282,7 +281,7 @@ Then I run the same request id again: the result is identical, and the budget do
 
 This is the system the report describes, running on the delivered commit.
 
-## Slide 20 · Close（19:10–19:45）
+## Slide 19 · Close（18:10–18:45）
 
 Our deliverable is not only the recommender. It is the constraint set around it.
 

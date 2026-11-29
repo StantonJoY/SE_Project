@@ -1,10 +1,9 @@
 # 汇报准备计划（20 分钟 · A / D 分工）
 
-> **来源**：课程 PDF 没有 presentation 章节，只规定 D1–D7 交付物；汇报依据老师公告的 7 个方面。
-> **已定**：时长 **20 分钟**；讲者 **A（Shen Jiyun）+ D（Gao Zhechun）**，D 从**第 12 页**接手。
-> **交付物**：`CS5351_Group26_Presentation.pptx`（20 页，CityU 模板）+ `PRESENTATION-SCRIPT.md`（逐页讲稿）。
-> **主线**：讲清 V1→V2→V3 **每一轮为什么改、怎么设计、放弃了什么**，而不是只展示最终形态。
-> 更新：2026-11-27
+> **来源**：课程 PDF 没有 presentation 章节；汇报依据老师公告的 7 个方面。
+> **已定**：20 分钟；**A（Shen Jiyun）讲 1–10 页（到 10:25）**，**D（Gao Zhechun）讲 11–19 页**。
+> **交付物**：`CS5351_Group26_Presentation.pptx`（19 页）、`PRESENTATION-SPEECH.md`（朗读稿）、`PRESENTATION-SCRIPT.md`（提词卡）。
+> 更新：2026-11-29（删除原第 7 页"约束/舍弃"表，全片改为 19 页）
 
 ---
 
@@ -41,20 +40,18 @@
 
 | # | 公告要求 | 覆盖 | 幻灯片 | 证据（可现场打开） |
 |---|---|---|---|---|
-| 1 | Requirements and specification | ✅ | 3–6 | 三轮对照表；`requirements.yaml`（类型化 + 四条取舍） |
-| 2 | Architectural design and integration | ✅ | 7–8 | 权威链；`git diff` 证明 `ads/`、`scene/` 未动 |
-| 3 | Team coordination and individual contributions | ✅ | 9 | `Report.md` §3（角色 + 1.333 / 0.889×3） |
-| 4 | Human–agent interaction | ✅ | 10–11 | `test-approvals.yaml`（TA-0005 时序）、`review-memo.md` |
-| 5 | Traceability throughout development | ✅ | 12–13 | 覆盖表 + `test_v3_pricing.py` + 变异 `assert 150 == 75` |
-| 6 | Code review, QA, CI/CD | ✅ | 14–16 | 七道门禁；`evidence/v3/v3-20261125-github-gates/{1,2,3}.png` |
-| 7 | Challenges, rework, improvement | ✅ | 17–18 | `Report.md` §7.9；`debt-register.md` |
-| — | 允许 1 人或多人现场讲 | ✅ | — | 已定 **A + D**；D 从第 12 页接手 |
-
-**覆盖结论**：7 个方面全部有对应幻灯片与仓库证据；无遗漏项。
+| 1 | Requirements and specification | ✅ | 3–6 | V1/V2/V3 的规则；`requirements.yaml`（61 条，14 FR / 47 NFR） |
+| 2 | Architectural design and integration | ✅ | 7 | 三条带架构图；`git diff` 证明基线未改 |
+| 3 | Team coordination and individual contributions | ✅ | 8 | `Report.md` §3（1.333 / 0.889×3） |
+| 4 | Human–agent interaction | ✅ | 9–10 | 三角色盲测；三个失败案例 |
+| 5 | Traceability throughout development | ✅ | 11–12 | 覆盖表 + `assert 150 == 75` |
+| 6 | Code review, QA, CI/CD | ✅ | 13–15 | 七道门禁 + 三张截图 |
+| 7 | Challenges, rework, improvement | ✅ | 16–17 | 三个转折；四处不成立（TD-018 等） |
+| — | 允许 1 人或多人现场讲 | ✅ | — | A + D 两人，D 从第 11 页接手 |
 
 ---
 
-## 3. 分工与时间（**D 从第 12 页开始**）
+## 3. 分工与时间（**D 从第 11 页开始**）
 
 | 页 | 幻灯片标题 | 讲者 | 累计时间 |
 |---|---|---|---|
@@ -62,68 +59,62 @@
 | 2 | V1：系统做什么（五步 + 两种输出） | A | 0:30 |
 | 3 | **V2：计价在代码、一次请求只扣一次** | A | 1:45 |
 | 4 | V3：换成真实语料（分级与 5% 定价） | A | 3:00 |
-| 5 | 需求怎么拆（每轮三条） | A | 4:15 |
-| 6 | 第一轮设计：怎么约束模型 | A | 6:00 |
-| 7 | 加了什么约束、舍弃了什么 | A | 7:30 |
-| 8 | 架构：三条带与旁路 | A | 8:45 |
-| 9 | 团队与贡献 | A | 9:45 |
-| 10 | 三种角色（盲测） | A | 10:20 |
-| 11 | agent 犯的错 | A | 11:00 |
-| 12 | **可追溯：一条链（D 接手）** | **D** | 11:40 |
-| 13 | FR-012：从需求到变异 | D | 12:30 |
-| 14 | 七道门禁 | D | 13:20 |
-| 15 | 门禁实测 | D | 14:10 |
-| 16 | 规则页与 PR 列表 | D | 15:00 |
-| 17 | 三个转折 | D | 15:35 |
-| 18 | 还不成立的四处 | D | 16:25 |
-| 19 | 现场演示（D 讲解 + 操作） | **D** | 17:10 |
-| 20 | 收尾 | **D** | 19:10 |
+| 5 | 需求怎么拆（14 FR / 47 NFR 饼图） | A | 4:15 |
+| 6 | 第一轮设计：输出字段与五步检查 | A | 5:50 |
+| 7 | 架构：三条带与旁路 | A | 7:20 |
+| 8 | 团队与贡献 | A | 8:25 |
+| 9 | 三种角色（盲测） | A | 9:00 |
+| 10 | agent 犯的错（交接） | A | 9:40 |
+| **11** | **可追溯：一条链（D 接手）** | D | 10:25 |
+| 12 | FR-012：从需求到变异 | D | 11:15 |
+| 13 | 七道门禁 | D | 12:10 |
+| 14 | 门禁实测 | D | 13:05 |
+| 15 | 规则页与 PR 列表 | D | 14:00 |
+| 16 | 三个转折 | D | 14:35 |
+| 17 | 还不成立的四处 | D | 15:25 |
+| 18 | 现场演示（讲解 + 操作） | D | 16:10 |
+| 19 | 收尾 | D | 18:10 |
 
-**交接点**：A 在第 11 页末尾说 *"D will take you through traceability, the gates, and what we changed."*
-**此后到结束全部由 D 承担**：第 12–18 页讲解、第 19 页演示（自己讲解 + 操作）、第 20 页收尾。
-**缓冲**：19:10–20:00 留给 Q&A。
+**交接点**：A 在第 10 页末尾说 *"D will take you through traceability, the gates, and what we changed."*
+**此后到结束全部由 D 承担**：11–17 页讲解、18 页演示、19 页收尾。**18:45 之后 Q&A。**
 
 ---
 
-## 4. 逐页要点（只讲节点与框架）
+## 4. 逐页要点
 
 | 页 | 一句话要点 | 现场可打开的证据 |
 |---|---|---|
 | 1 | 三轮迭代，每轮由上一轮做不到的事触发 | `README.md` |
-| 2 | 61 是 22+19+20 累加，不是替换 | `requirements.yaml` |
-| 3 | 三个"为什么"：约束 AI / 引入竞争 / 真实数据；第 4 列是"放弃什么" | 表格本身 |
-| 4 | 竞价 → 整数分、单事务、pay-as-bid、合规在竞价之后 | `src/bidding/ledger.py` |
-| 5 | schema 不变（旁路 facts）、分级在场景步内、`policy=None` 等于 V1 | `src/compliance/` |
-| 6 | 类型决定必填字段；四条取舍登记在册 | `prioritization` 段 |
-| 7 | 合规在模型之后且可否决；`selector/` 不得 import `compliance/` | blueprint 权威图 |
-| 8 | V2/V3 均为增量；`git diff` 可验证 | `git diff` |
-| 9 | 角色先定，1.333 / 0.889×3，平均 1.000 | `Report.md` §3.2 |
-| 10 | 写实现的不读测试；让测试变绿只能改实现 | `test-approvals.yaml` |
-| 11 | 假反例 / 0-job CI / CRLF 哈希 | `bug-diary.md` |
-| 12 | 八个脚本各守一环 | 覆盖表 |
-| 13 | $14.99→75 分；5%→10% 时 `assert 150 == 75` | `test_v3_pricing.py` |
-| 14 | 七道门禁；Gate 1 比时间戳 | `ci.yml` |
-| 15 | 直推被拒原文；6/7 的真实 PR | 三张截图 |
-| 16 | 六道必需检查 + bypass 披露；`docs/` 免审但必须过 CI | 规则页截图 |
-| 17 | 三个转折：触发→改动→代价 | `Report.md` §7.9 |
-| 18 | 四处不成立（承接第 6 页） | `debt-register.md` |
-| 19 | 两档位结果不同；幂等不二次扣费（D 操作） | 终端 |
-| 20 | 不是推荐器，是"让诚实可被检查"的装置（D 收尾） | — |
+| 2 | 五步流程；两种输出（ad / no_ad） | `src/app/pipeline.py` |
+| 3 | 计价在代码；原子提交 + 幂等 | `src/bidding/ledger.py` |
+| 4 | 只读语料、投影不扩 schema、分级、定价 | `src/corpus/` |
+| 5 | 61 条：14 FR / 47 NFR，每条指向代码 | `requirements.yaml` |
+| 6 | 三个字段、五个检查、两种输出形态 | `render/schema.py`、`compliance/pipeline.py` |
+| 7 | 模型夹在两条确定性带之间 | 架构图 PNG |
+| 8 | 角色先定，权重 1.333 / 0.889×3 | `Report.md` §3.2 |
+| 9 | 写实现的不读测试 | `test-approvals.yaml` |
+| 10 | 三个失败都不是读代码能发现的 | `bug-diary.md` |
+| 11 | 八个脚本各守一环 | 覆盖表 |
+| 12 | `assert 150 == 75` | `test_v3_pricing.py` |
+| 13 | 七道门禁，Gate 1 比时间戳 | `ci.yml` |
+| 14 | 直推被拒 + 6/7 的真实 PR | 三张截图 |
+| 15 | 六道必需检查；docs 免审但必须过 CI | 规则页截图 |
+| 16 | 三个转折：触发→改动→代价 | `Report.md` §7.9 |
+| 17 | 四处不成立 | `debt-register.md` |
+| 18 | 两档位结果不同；幂等不二次扣费 | 终端 |
+| 19 | 交付的是约束集 | — |
 
 ---
 
 ## 5. 现场演示（2 分钟）
 
 ```bash
-# 1) 同一场景、两个档位 → 结果不同
 python -m app --corpus --time-slot afternoon --device desktop --tag family
 python -m app --corpus --time-slot afternoon --device desktop --tag student
-
-# 2) 5% 定价 + 竞价 + 幂等（同 request-id 第二次不扣费）
 python -m app.cli_v2 --corpus --request-id demo1 --time-slot afternoon --device desktop --tag family --db demo.sqlite3
 ```
 
-**兜底**：`docs/testing/V3-Demo-Screenshots.md` 的 10 张图（离线可放）。
+**兜底**：`docs/testing/V3-Demo-Screenshots.md` 的 10 张图。
 
 ---
 
@@ -131,7 +122,7 @@ python -m app.cli_v2 --corpus --request-id demo1 --time-slot afternoon --device 
 
 | 问题 | 30 秒答案 |
 |---|---|
-| 为什么第二轮不做次价？ | 理论更优但难解释、易被策略化；pay-as-bid 可解释、可审计、无策略空间 |
+| 为什么第二轮不做次价？ | 理论更优但难解释、易被策略化；pay-as-bid 可解释、可审计 |
 | V3 为什么不改 Ad schema？ | 会触碰 V1/V2 契约与全部既有测试；旁路 facts 让 V1 代码零改动 |
 | 分级为什么不做第六步？ | 第五步已握有场景与品类；加第六步要重写"五步"契约与 36 条不变量 |
 | Gate 1 为什么红？ | V3 测试写于 11-17；保留缺口（TD-018），TA-0005 建前向机制 |
@@ -139,15 +130,14 @@ python -m app.cli_v2 --corpus --request-id demo1 --time-slot afternoon --device 
 | 怎么证明测试有效？ | 变异 33/33；第一次跑抓出 4 条"怎么改都绿"的假反例 |
 | 5% 有依据吗？ | 演示口径、无对账；真实计费引入税/退款/币种三条失败路径 |
 | 贡献怎么算的？ | 角色先定 + 交付物对照 + 团队会议确认；平均 1.0 |
-| 如果多两周？ | 统一两套 token 估算；接真实计费；monitor 全覆盖；Gate 1 全绿 |
 
 ---
 
 ## 7. 准备清单
 
-- [x] 时长 20 分钟、讲者 A + D（D 从第 12 页接手）
-- [x] 幻灯片 20 页（CityU 模板，演讲者备注含讲稿）
-- [x] 逐页讲稿 `PRESENTATION-SCRIPT.md`
-- [ ] 在**目标机器**上预跑演示命令（依赖 2.1 MB 语料，已入库）
-- [ ] 离线备份：截图 + 录屏（防现场环境故障）
+- [x] 时长 20 分钟、讲者 A + D（D 从第 11 页接手）
+- [x] 幻灯片 19 页（CityU 模板，备注为提词卡）
+- [x] 朗读稿 `PRESENTATION-SPEECH.md`（19 页，可直接念）
+- [ ] 在目标机器预跑演示命令
+- [ ] 离线备份：截图 + 录屏
 - [ ] 每人准备 1 个"我做的具体决定"故事（30 秒）

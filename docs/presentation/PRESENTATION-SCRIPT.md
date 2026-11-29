@@ -3,7 +3,7 @@
 > 这一版按"技术分享"来写：**每页直接陈述，不设悬念，不追求金句**。
 > 每页四块：**这页讲什么 → 三个点 → 怎么说（直接说 / 关键词 / 收在）→ 不用讲**。
 > 结构：① 系统做了什么（V1→V2→V3）→ ② 需求怎么拆 → ③ 第一轮怎么约束 AI → ④ 定稿设计与架构演进 → ⑤ 后段（追溯、门禁、改进、演示）。
-> 时长：20 分钟（A：1–11 页 11:40；D：12–20 页 8:05；19:45 后 Q&A）。
+> 时长：20 分钟（A：1–10 页 10:25；D：11–19 页 8:20；18:45 后 Q&A）。
 
 ---
 
@@ -16,7 +16,7 @@
 
 ---
 
-## A 部分（第 1–11 页）
+## A 部分（第 1–10 页）
 
 ### 1 · 封面 —— 0:00–0:30
 
@@ -87,7 +87,7 @@
 
 ---
 
-### 5 · 需求怎么拆 —— 4:15–6:00
+### 5 · 需求怎么拆 —— 4:15–5:50
 
 **这页讲什么**：每条需求都指向一个具体功能，功能背后有测试；每轮挑三条说。
 
@@ -107,7 +107,7 @@
 
 ---
 
-### 6 · 第一轮的设计：怎么约束模型 —— 6:00–7:30
+### 6 · 第一轮的设计：怎么约束模型 —— 5:50–7:20
 
 **这页讲什么**：模型只负责建议，能不能展示由确定性代码决定；做法是四个约束。
 
@@ -127,25 +127,7 @@
 
 ---
 
-### 7 · 定下来的设计：加了什么约束，舍弃了什么 —— 7:30–8:45
-
-**这页讲什么**：三轮里我们逐轮加约束，也逐轮放弃了一些本来可以做的选择。
-
-**三个点**
-1. V1 加的：闭集、五步合规、两种输出、每条请求一条审计；舍弃：生成式文案、多轮状态、检索。
-2. V2 加的：整数分、预算不变式、模型不得写成交字段、`request-id` 幂等、预算/请求/审计同一事务；舍弃：次价、多赢家、免费重试。
-3. V3 加的：语料只读、投影必须过 `AD_SCHEMA`、候选确定性、分级主判据 + 年龄兜底、5% 单点定义；舍弃：RAG、全量语料、改 schema、第六步。
-
-**怎么说**
-- 直接说：*"Each round added constraints and dropped options. The table lists both."*
-- 关键词：`V1 closed set` → `V2 cents and one transaction` → `V3 read-only and one price rule`
-- 收在：*"Everything we kept has a test; everything we dropped is recorded in the registry."*
-
-**不用讲**：把舍弃讲成道歉；13 条被否方案逐条念（附录里有）。
-
----
-
-### 8 · 架构怎么演进 —— 8:45–9:45
+### 7 · 架构怎么演进 —— 7:20–8:25
 
 **这页讲什么**：不是一条直线，而是三条带：候选被收窄 → 模型只给建议 → 决策层可以否决或扣费；账本与审计在**旁边**，不在链上。
 
@@ -168,7 +150,7 @@
 
 ---
 
-### 9 · 团队与贡献 —— 9:45–10:20
+### 8 · 团队与贡献 —— 8:25–9:00
 
 **这页讲什么**：角色先确定，贡献比例按角色和交付物算。
 
@@ -183,7 +165,7 @@
 
 ---
 
-### 10 · 三种角色 —— 10:20–11:00
+### 9 · 三种角色 —— 9:00–9:40
 
 **这页讲什么**：写实现的人不读测试，写测试的人不改实现。
 
@@ -198,7 +180,7 @@
 
 ---
 
-### 11 · agent 犯的错 —— 11:00–11:40
+### 10 · agent 犯的错 —— 9:40–10:25
 
 **这页讲什么**：三个失败案例，都不是读代码能发现的。
 
@@ -213,9 +195,9 @@
 
 ---
 
-## D 部分（第 12–20 页）
+## D 部分（第 11–19 页）
 
-### 12 · 可追溯：一条链 —— 11:40–12:30
+### 11 · 可追溯：一条链 —— 10:25–11:15
 
 **这页讲什么**：需求到测试的链上，每一环由不同脚本检查。
 
@@ -227,7 +209,7 @@
 
 ---
 
-### 13 · FR-012：从需求到变异 —— 12:30–13:20
+### 12 · FR-012：从需求到变异 —— 11:15–12:10
 
 **这页讲什么**：一条需求怎么落到一个函数、三条测试和一次变异。
 
@@ -239,7 +221,7 @@
 
 ---
 
-### 14 · 七道门禁 —— 13:20–14:10
+### 13 · 七道门禁 —— 12:10–13:05
 
 **这页讲什么**：每个 PR 上跑七道检查，Gate 1 比较时间戳。
 
@@ -251,7 +233,7 @@
 
 ---
 
-### 15 · 门禁实测 —— 14:10–15:00
+### 14 · 门禁实测 —— 13:05–14:00
 
 **这页讲什么**：配置不等于生效，所以我们实测了两次。
 
@@ -263,7 +245,7 @@
 
 ---
 
-### 16 · 规则页与 PR 列表 —— 15:00–15:35
+### 15 · 规则页与 PR 列表 —— 14:00–14:35
 
 **这页讲什么**：六道必需检查、owner 在 bypass 名单、文档免审但必须过 CI。
 
@@ -275,7 +257,7 @@
 
 ---
 
-### 17 · 三个转折 —— 15:35–16:25
+### 16 · 三个转折 —— 14:35–15:25
 
 **这页讲什么**：三次流程改动，每次都由具体证据触发，并且有代价。
 
@@ -287,7 +269,7 @@
 
 ---
 
-### 18 · 还不成立的四处 —— 16:25–17:10
+### 17 · 还不成立的四处 —— 15:25–16:10
 
 **这页讲什么**：四件目前不成立的事，以及它们记在哪。
 
@@ -299,7 +281,7 @@
 
 ---
 
-### 19 · 现场演示 —— 17:10–19:10（D 讲 + D 操作）
+### 18 · 现场演示 —— 16:10–18:10（D 讲 + D 操作）
 
 **这页讲什么**：同一场景两个档位结果不同；同一请求第二次不扣费。
 
@@ -311,7 +293,7 @@
 
 ---
 
-### 20 · 收尾 —— 19:10–19:45
+### 19 · 收尾 —— 18:10–18:45
 
 **这页讲什么**：我们交付的重点是让系统可检查的那套约束。
 
@@ -329,21 +311,20 @@
 |---|---|---|---|
 | 1 | We built an ad recommendation system. | three iterations / team | I'll start with V1. |
 | 2 | V1 has five stages. | 14 ads / pick one / five checks | two outputs: ad or no-ad |
-| 3 | V2 adds money. | cents / relevance×bid / persist | state + exactly-once charge |
-| 4 | V3 replaces the catalogue with 5,000 games. | read-only / top-K / tiers / 5% | data forced grading and price |
-| 5 | Each requirement names the code it hits. | closed set / cents / projection | name the function and the test |
-| 6 | The model advises; the code decides. | closed set / three fields / five checks | no ad, never a wrong ad |
-| 7 | Each round added constraints and dropped options. | closed set / cents / read-only | kept has a test, dropped recorded |
-| 8 | This is the same diagram growing. | seven boxes / insert / prepend | compliance stays last |
-| 9 | Roles before implementation. | who / 1.333 / artifacts | average 1.0 |
-| 10 | Three roles, disjoint write access. | blind builder / mirror tester | change implementation, not assertion |
-| 11 | Three failures, none visible in code review. | counterexamples / zero jobs / CRLF | D will continue |
-| 12 | Each link is checked by a script. | matrix / coverage map / eight scripts | broken link fails build |
-| 13 | Take one requirement: five percent. | one function / three tests | 50 != 75 |
-| 14 | Seven checks on every PR. | seven / timestamp | cannot approve after |
-| 15 | We tested the gates twice. | declined / 6 of 6 / 6 of 7 | regression blocked it |
-| 16 | Two points from this screen. | six checks / bypass / docs | docs need green CI |
-| 17 | Three process changes, each from evidence. | counterexamples / jobs / single source | 50 seconds, kept it |
-| 18 | Four things do not hold yet. | red gate / 2 of 22 / subset | debt register |
-| 19 | Two minutes, three commands. | family / student / same id | runs on delivered commit |
-| 20 | The deliverable is the constraints. | four lines | keeps it checkable |
+| 3 | V2 adds money, and the question is who handles it. | cents / atomic / idempotent | deterministic settlement |
+| 4 | V3 is real data with an unchanged contract. | read-only / top-K / tiers / 5% | real data, unchanged schema |
+| 5 | Each requirement names the code it hits. | 14 FR / 47 NFR / closed set | name the function and the test |
+| 6 | The model advises; the code decides. | three fields / five checks | no ad, never a wrong ad |
+| 7 | The model sits between two deterministic bands. | narrow / advise / decide | compliance stays last |
+| 8 | Four roles before the first line. | who / 1.333 / roles | average 1.0 |
+| 9 | Three roles, disjoint write access. | blind builder / mirror tester | change implementation, not assertion |
+| 10 | Three failures, none visible in code review. | counterexamples / zero jobs / CRLF | D will continue |
+| 11 | Each link is checked by a script. | matrix / coverage map / eight scripts | broken link fails build |
+| 12 | Take one requirement: five percent. | one function / three tests | 150 == 75 |
+| 13 | Seven checks on every PR. | seven / timestamp | cannot approve after |
+| 14 | We tested the gates twice. | declined / 6 of 6 / 6 of 7 | regression blocked it |
+| 15 | Two points from this screen. | six checks / bypass / docs | docs need green CI |
+| 16 | Three process changes, each from evidence. | counterexamples / jobs / single source | 50 seconds, kept it |
+| 17 | Four things do not hold yet. | red gate / 2 of 22 / subset | debt register |
+| 18 | Two minutes, three commands. | family / student / same id | runs on delivered commit |
+| 19 | The deliverable is the constraints. | four lines | keeps it checkable |
