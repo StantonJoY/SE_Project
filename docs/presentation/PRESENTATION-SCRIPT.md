@@ -53,61 +53,7 @@
 
 ---
 
-### 3 · 第二轮：计价在代码，一次请求只扣一次 —— 1:45–3:00
-
-**这页讲什么**：V2 只讲两件事——**计价发生在代码里**，模型不参与；**一次请求只扣一次**，重试不重复计费。
-
-**两个点**
-1. 模型不计价：它只给相关性；代码算 `相关性 × 出价`（整数分）、确定性选一个赢家、按出价扣费。
-2. 一次请求一次扣费：预算、请求记录、审计记录同一事务提交；同一 `request-id` 返回同结果、不二次扣费；重启不重置预算。
-
-**怎么说**
-- 直接说：*"V2 adds money, and the interesting question is who handles it."*
-- 关键词：`relevance only` → `code prices in cents` → `atomic commit` → `idempotent by request id`
-- 收在：*"Deterministic settlement: the code prices, and the charge commits once."*
-
-**不用讲**：Vickrey、账本表结构、幂等实现方式。
-
----
-
-### 4 · 第三轮：真实数据，契约不变 —— 3:00–4:15
-
-**这页讲什么**：V3 只讲两件事——**换成了真实语料**，但**契约没变**；数据本身逼出两条新规则（分级与定价）。
-
-**两个点**
-1. 真实数据、同一份契约：5,000 条只读；场景标签 → 确定性 top-K → 投影成 `Ad`，必须过既有 `AD_SCHEMA`，额外事实走旁路。
-2. 数据逼出来的两条规则：内容分级（family / campus / competitive + 年龄兜底）；定价（出价 = 定价 5%，四舍五入到分，最低 1 分，预算 = 20 倍）。
-
-**怎么说**
-- 直接说：*"V3 is real data with an unchanged contract."*
-- 关键词：`read-only corpus` → `top-K` → `projection through the schema` → `grading and pricing`
-- 收在：*"Real data, unchanged schema."*
-
-**不用讲**：Steam API、抽样算法、25,899 这个总数（第 18 页再说）。
-
----
-
-### 5 · 需求怎么拆 —— 4:15–5:50
-
-**这页讲什么**：每条需求都指向一个具体功能，功能背后有测试；每轮挑三条说。
-
-**三个点**
-1. V1：`ARCH-002` 只能在闭集里选；`FR-003` 失败给 `no_ad`；`FR-004` 两种输出形态。
-2. V2：`ARCH-008` 整数分；`ARCH-005/007` 预算不变式与入账精确；`ARCH-012` 模型不决定成交。
-3. V3：`ARCH-013` 投影不扩 schema；`NFR-SAFETY-008/010` 内容分级；`FR-012` 5% 定价。
-
-**怎么说**
-- 直接说：*"Requirements are written so that each line names the code it must hit. I'll take three per round."*
-- 关键词：`V1 closed set / no_ad / two shapes` → `V2 cents / budget / model excluded` → `V3 projection / tiers / 5%`
-- 收在：*"If a requirement cannot name the function and the test, it is not ready yet."*
-
-**不用讲**：61 条总数、MoSCoW 数字（第 7 页一句带过）。
-
-**动作**：说到 `ARCH-012`（模型不决定成交）时停一下，这是第 6 页的入口。
-
----
-
-### 6 · 第一轮的设计：怎么约束模型 —— 5:50–7:20
+### 3 · 第一轮的设计：怎么约束模型 —— 1:45–3:20
 
 **这页讲什么**：模型只负责建议，能不能展示由确定性代码决定；做法是四个约束。
 
@@ -124,6 +70,60 @@
 **为什么放在这里**：第 2 页已经看到"拒绝"是正常输出，这一页解释它靠什么保证。
 
 **不用讲**：prompt 全文、temperature、模型对比。
+
+---
+
+### 4 · 第二轮：计价在代码，一次请求只扣一次 —— 3:20–4:35
+
+**这页讲什么**：V2 只讲两件事——**计价发生在代码里**，模型不参与；**一次请求只扣一次**，重试不重复计费。
+
+**两个点**
+1. 模型不计价：它只给相关性；代码算 `相关性 × 出价`（整数分）、确定性选一个赢家、按出价扣费。
+2. 一次请求一次扣费：预算、请求记录、审计记录同一事务提交；同一 `request-id` 返回同结果、不二次扣费；重启不重置预算。
+
+**怎么说**
+- 直接说：*"V2 adds money, and the interesting question is who handles it."*
+- 关键词：`relevance only` → `code prices in cents` → `atomic commit` → `idempotent by request id`
+- 收在：*"Deterministic settlement: the code prices, and the charge commits once."*
+
+**不用讲**：Vickrey、账本表结构、幂等实现方式。
+
+---
+
+### 5 · 第三轮：真实数据，契约不变 —— 4:35–5:50
+
+**这页讲什么**：V3 只讲两件事——**换成了真实语料**，但**契约没变**；数据本身逼出两条新规则（分级与定价）。
+
+**两个点**
+1. 真实数据、同一份契约：5,000 条只读；场景标签 → 确定性 top-K → 投影成 `Ad`，必须过既有 `AD_SCHEMA`，额外事实走旁路。
+2. 数据逼出来的两条规则：内容分级（family / campus / competitive + 年龄兜底）；定价（出价 = 定价 5%，四舍五入到分，最低 1 分，预算 = 20 倍）。
+
+**怎么说**
+- 直接说：*"V3 is real data with an unchanged contract."*
+- 关键词：`read-only corpus` → `top-K` → `projection through the schema` → `grading and pricing`
+- 收在：*"Real data, unchanged schema."*
+
+**不用讲**：Steam API、抽样算法、25,899 这个总数（第 18 页再说）。
+
+---
+
+### 6 · 需求怎么拆 —— 5:50–7:20
+
+**这页讲什么**：每条需求都指向一个具体功能，功能背后有测试；每轮挑三条说。
+
+**三个点**
+1. V1：`ARCH-002` 只能在闭集里选；`FR-003` 失败给 `no_ad`；`FR-004` 两种输出形态。
+2. V2：`ARCH-008` 整数分；`ARCH-005/007` 预算不变式与入账精确；`ARCH-012` 模型不决定成交。
+3. V3：`ARCH-013` 投影不扩 schema；`NFR-SAFETY-008/010` 内容分级；`FR-012` 5% 定价。
+
+**怎么说**
+- 直接说：*"Requirements are written so that each line names the code it must hit. I'll take three per round."*
+- 关键词：`V1 closed set / no_ad / two shapes` → `V2 cents / budget / model excluded` → `V3 projection / tiers / 5%`
+- 收在：*"If a requirement cannot name the function and the test, it is not ready yet."*
+
+**不用讲**：61 条总数、MoSCoW 数字（第 7 页一句带过）。
+
+**动作**：说到 `ARCH-012`（模型不决定成交）时停一下，这是第 6 页的入口。
 
 ---
 
@@ -281,7 +281,7 @@
 
 ---
 
-### 18 · 现场演示 —— 16:10–18:10（D 讲 + D 操作）
+### 18 · 现场演示（D 讲 + D 操作） —— 16:10–18:10
 
 **这页讲什么**：同一场景两个档位结果不同；同一请求第二次不扣费。
 
@@ -311,10 +311,10 @@
 |---|---|---|---|
 | 1 | We built an ad recommendation system. | three iterations / team | I'll start with V1. |
 | 2 | V1 has five stages. | 14 ads / pick one / five checks | two outputs: ad or no-ad |
-| 3 | V2 adds money, and the question is who handles it. | cents / atomic / idempotent | deterministic settlement |
-| 4 | V3 is real data with an unchanged contract. | read-only / top-K / tiers / 5% | real data, unchanged schema |
-| 5 | Each requirement names the code it hits. | 14 FR / 47 NFR / closed set | name the function and the test |
-| 6 | The model advises; the code decides. | three fields / five checks | no ad, never a wrong ad |
+| 3 | This is the design rule. | three fields / five checks | no ad, never a wrong ad |
+| 4 | V2 adds money, and the question is who handles it. | cents / atomic / idempotent | deterministic settlement |
+| 5 | V3 is real data with an unchanged contract. | read-only / top-K / tiers / 5% | real data, unchanged schema |
+| 6 | Each requirement names the code it hits. | 14 FR / 47 NFR / three per round | name the function and the test |
 | 7 | The model sits between two deterministic bands. | narrow / advise / decide | compliance stays last |
 | 8 | Four roles before the first line. | who / 1.333 / roles | average 1.0 |
 | 9 | Three roles, disjoint write access. | blind builder / mirror tester | change implementation, not assertion |

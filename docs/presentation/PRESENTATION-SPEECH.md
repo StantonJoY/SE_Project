@@ -28,60 +28,11 @@ tag, and the same scene returns no-ad.
 One thing to note before I move on: everything except the model's choice is deterministic, and the model
 is only allowed to choose from what the filter produced.
 
-## Slide 3 · V2（1:45–3:00）
+## Slide 3 · Round 1 design（1:45–3:20）
 
-V2 adds money, and the interesting question is who handles it.
-
-The first point: the model does not price. It still returns one candidate and a relevance score. The
-auction code computes relevance times bid, in integer cents, picks one winner deterministically, and
-charges that winner its own bid. Nothing the model outputs can set a price or change a budget.
-
-The second point: one request is charged once. Each ad has a budget in a local ledger, and the budget
-update, the request record and the audit record are written in one transaction — that is the atomic part.
-The request id is also the idempotency key: if the same id arrives again, we return the same result and do
-not charge again. A retry, a timeout, or a restart therefore cannot produce a second charge.
-
-That is what this round is really about — deterministic settlement: the code prices, and the charge
-commits once. The model only supplies relevance.
-
-## Slide 4 · V3（3:00–4:15）
-
-V3 is real data with an unchanged contract.
-
-First, the data. We load five thousand game records, read-only. Scene tags map to game tags, a
-deterministic top-K picks the candidates, and each candidate is projected into the existing ad schema.
-Anything the schema does not have travels in a side channel, so no downstream stage had to change.
-
-Second, the two rules the data forced. Content grading: the corpus contains violent and adult material,
-so each scene has a tier — family, campus, competitive — with an age backstop. Pricing: the bid comes
-from the game price, five percent
-
-The keyword here is real data, unchanged schema.
-
-## Slide 5 · Requirements（4:15–5:50）
-
-Requirements are written so that each line names the code it must hit. We added twenty-two requirements
-in V1, nineteen in V2, and twenty in V3 — sixty-one in total, and none were deleted. Fourteen of them are
-functional; the other forty-seven are constraints, mostly invariants. I will take three per round.
-
-In V1: the model may only choose inside the filtered candidate set; any failure path must return a
-structured no-ad rather than an exception; and the renderer has exactly two output shapes. Those three
-map directly to the closed set, the refusal, and the two-shape contract I just described.
-
-In V2: money is integer cents only; the budget invariant must hold at all times, and each settlement
-must move the budget by exactly the winning bid; and the model must not write the settlement — the
-auction code owns those fields.
-
-In V3: the projection must pass the existing ad schema, and we must not extend that schema; content
-grading has a primary criterion and an age backstop; and the five percent price rule must be defined in
-one place only.
-
-If a requirement cannot name the function and the test, we treat it as not ready.
-
-## Slide 6 · Round 1 design（5:50–7:20）
-
-This is where our main design rule belongs. The model is an advisor; the code is the executive. We made
-that structural with four constraints.
+You have just seen that the system can refuse. This is how the refusal is guaranteed. Our main design
+rule is one sentence: the model is an advisor, the code is the executive. We made that structural with
+four constraints.
 
 One: a closed set. Any ad id outside the filtered candidates is invalid by construction — the parser
 rejects it, and there is no code path that can render it.
@@ -103,20 +54,56 @@ audit id, or a no_ad record with a reason code and the same audit id.
 The consequence is simple: the worst outcome is no ad. A wrong ad is not reachable through this path.
 
 
-Each round added constraints and dropped options, and we wrote both down.
 
-V1 added the closed set, the five-step compliance gate, the two output shapes, and one audit record per
-request. It dropped generated copy, multi-turn state, and retrieval.
+## Slide 4 · V2（3:20–4:35）
 
-V2 added integer cents, the budget invariant, the rule that the model cannot write settlement, request
-id idempotency, and one transaction for budget, request and audit. It dropped second price, multiple
-winners, and free retries.
+V2 adds money, and the interesting question is who handles it.
 
-V3 added a read-only corpus, projection through the existing schema, deterministic candidate generation,
-content grading as a primary criterion, and a single definition of the five percent rule. It dropped
-RAG, the full corpus, any schema change, and the idea of adding a sixth gate.
+The first point: the model does not price. It still returns one candidate and a relevance score. The
+auction code computes relevance times bid, in integer cents, picks one winner deterministically, and
+charges that winner its own bid. Nothing the model outputs can set a price or change a budget.
 
-Everything we kept has a test. Everything we dropped is in the requirement registry, with the reason.
+The second point: one request is charged once. Each ad has a budget in a local ledger, and the budget
+update, the request record and the audit record are written in one transaction — that is the atomic part.
+The request id is also the idempotency key: if the same id arrives again, we return the same result and do
+not charge again. A retry, a timeout, or a restart therefore cannot produce a second charge.
+
+That is what this round is really about — deterministic settlement: the code prices, and the charge
+commits once. The model only supplies relevance.
+
+## Slide 5 · V3（4:35–5:50）
+
+V3 is real data with an unchanged contract.
+
+First, the data. We load five thousand game records, read-only. Scene tags map to game tags, a
+deterministic top-K picks the candidates, and each candidate is projected into the existing ad schema.
+Anything the schema does not have travels in a side channel, so no downstream stage had to change.
+
+Second, the two rules the data forced. Content grading: the corpus contains violent and adult material,
+so each scene has a tier — family, campus, competitive — with an age backstop. Pricing: the bid comes
+from the game price, five percent
+
+The keyword here is real data, unchanged schema.
+
+## Slide 6 · Requirements（5:50–7:20）
+
+Requirements are written so that each line names the code it must hit. We added twenty-two requirements
+in V1, nineteen in V2, and twenty in V3 — sixty-one in total, and none were deleted. Fourteen of them are
+functional; the other forty-seven are constraints, mostly invariants. I will take three per round.
+
+In V1: the model may only choose inside the filtered candidate set; any failure path must return a
+structured no-ad rather than an exception; and the renderer has exactly two output shapes. Those three
+map directly to the closed set, the refusal, and the two-shape contract I just described.
+
+In V2: money is integer cents only; the budget invariant must hold at all times, and each settlement
+must move the budget by exactly the winning bid; and the model must not write the settlement — the
+auction code owns those fields.
+
+In V3: the projection must pass the existing ad schema, and we must not extend that schema; content
+grading has a primary criterion and an age backstop; and the five percent price rule must be defined in
+one place only.
+
+If a requirement cannot name the function and the test, we treat it as not ready.
 
 ## Slide 7 · Architecture（7:20–8:25）
 
