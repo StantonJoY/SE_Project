@@ -46,18 +46,18 @@ commits once. The model only supplies relevance.
 
 ## Slide 4 · V3（3:00–4:15）
 
-V3 replaces the hand-written catalogue with five thousand real game records. The corpus is read-only:
-we load it, map scene tags to game tags, and take a deterministic top-K. Each selected record is
-projected into the existing ad schema, so the rest of the pipeline does not change.
+V3 is real data with an unchanged contract.
 
-Real data brought two requirements we would not have written otherwise. First, the corpus contains
-violent and adult content, so we grade content per scene: family, campus, and competitive, with
-different block lists. Second, the corpus has prices, so the bid is derived from the game price: five
-percent of the price, rounded to the cent, with a minimum of one cent for free games. The budget is
+First, the data. We load five thousand game records, read-only. Scene tags map to game tags, a
+deterministic top-K picks the candidates, and each candidate is projected into the existing ad schema.
+Anything the schema does not have travels in a side channel, so no downstream stage had to change.
+
+Second, the two rules the data forced. Content grading: the corpus contains violent and adult material,
+so each scene has a tier — family, campus, competitive — with an age backstop. Pricing: the bid comes
+from the game price, five percent, rounded to the cent, with a minimum of one cent and a budget of
 twenty times the bid.
 
-The result is that the same scene now depends on two facts V1 did not have: the content tier of the
-game, and its price.
+The keyword here is real data, unchanged schema.
 
 ## Slide 5 · Requirements（4:15–6:00）
 

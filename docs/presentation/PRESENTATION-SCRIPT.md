@@ -70,21 +70,20 @@
 
 ---
 
-### 4 · 第三轮：换真实语料 —— 3:00–4:15
+### 4 · 第三轮：真实数据，契约不变 —— 3:00–4:15
 
-**这页讲什么**：14 条手写素材换成 5,000 条真实游戏条目，因此多出内容分级和定价。
+**这页讲什么**：V3 只讲两件事——**换成了真实语料**，但**契约没变**；数据本身逼出两条新规则（分级与定价）。
 
-**三个点**
-1. 语料只读；按场景标签做确定性 top-K。
-2. 语料含暴力/成人内容，所以按场景三档拒绝：家庭、校园、竞技。
-3. 出价 = 游戏定价的 5%（四舍五入到分，免费游戏保底 1 分）；预算 = 出价 × 20。
+**两个点**
+1. 真实数据、同一份契约：5,000 条只读；场景标签 → 确定性 top-K → 投影成 `Ad`，必须过既有 `AD_SCHEMA`，额外事实走旁路。
+2. 数据逼出来的两条规则：内容分级（family / campus / competitive + 年龄兜底）；定价（出价 = 定价 5%，四舍五入到分，最低 1 分，预算 = 20 倍）。
 
 **怎么说**
-- 直接说：*"V3 replaces the hand-written catalogue with five thousand real game records."*
-- 关键词：`read-only` → `top-K by tags` → `three tiers` → `5% of price`
-- 收在：*"Real data added two requirements we would not have written otherwise: content grading, and a price rule."*
+- 直接说：*"V3 is real data with an unchanged contract."*
+- 关键词：`read-only corpus` → `top-K` → `projection through the schema` → `grading and pricing`
+- 收在：*"Real data, unchanged schema."*
 
-**不用讲**：Steam API、抽样算法、25,899 这个总数（留到第 18 页）。
+**不用讲**：Steam API、抽样算法、25,899 这个总数（第 18 页再说）。
 
 ---
 
