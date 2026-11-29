@@ -37,9 +37,9 @@ auction code computes relevance times bid, in integer cents, picks one winner de
 charges that winner its own bid. Nothing the model outputs can set a price or change a budget.
 
 The second point: one request is charged once. Each ad has a budget in a local ledger, and the budget
-update, the request record and the audit record are written in a single transaction. If the same request
-id arrives again, we return the same result and do not charge again. A retry, a timeout, or a restart
-therefore cannot produce a second charge.
+update, the request record and the audit record are written in one transaction — that is the atomic part.
+The request id is also the idempotency key: if the same id arrives again, we return the same result and do
+not charge again. A retry, a timeout, or a restart therefore cannot produce a second charge.
 
 That is what this round is really about: money is deterministic code with an atomic commit, not
 something the model influences.
