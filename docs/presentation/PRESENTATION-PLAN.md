@@ -45,7 +45,7 @@
 | 2 | Architectural design and integration | ✅ | 7–8 | 权威链；`git diff` 证明 `ads/`、`scene/` 未动 |
 | 3 | Team coordination and individual contributions | ✅ | 9 | `Report.md` §3（角色 + 1.333 / 0.889×3） |
 | 4 | Human–agent interaction | ✅ | 10–11 | `test-approvals.yaml`（TA-0005 时序）、`review-memo.md` |
-| 5 | Traceability throughout development | ✅ | 12–13 | 覆盖表 + `test_v3_pricing.py` + 变异 `assert 50 != 75` |
+| 5 | Traceability throughout development | ✅ | 12–13 | 覆盖表 + `test_v3_pricing.py` + 变异 `assert 150 == 75` |
 | 6 | Code review, QA, CI/CD | ✅ | 14–16 | 七道门禁；`evidence/v3/v3-20261125-github-gates/{1,2,3}.png` |
 | 7 | Challenges, rework, improvement | ✅ | 17–18 | `Report.md` §7.9；`debt-register.md` |
 | — | 允许 1 人或多人现场讲 | ✅ | — | 已定 **A + D**；D 从第 12 页接手 |
@@ -101,7 +101,7 @@
 | 10 | 写实现的不读测试；让测试变绿只能改实现 | `test-approvals.yaml` |
 | 11 | 假反例 / 0-job CI / CRLF 哈希 | `bug-diary.md` |
 | 12 | 八个脚本各守一环 | 覆盖表 |
-| 13 | $14.99→75 分；5%→10% 时 `assert 50 != 75` | `test_v3_pricing.py` |
+| 13 | $14.99→75 分；5%→10% 时 `assert 150 == 75` | `test_v3_pricing.py` |
 | 14 | 七道门禁；Gate 1 比时间戳 | `ci.yml` |
 | 15 | 直推被拒原文；6/7 的真实 PR | 三张截图 |
 | 16 | 六道必需检查 + bypass 披露；`docs/` 免审但必须过 CI | 规则页截图 |

@@ -233,7 +233,7 @@
 
 **这页讲什么**：一条需求怎么落到一个函数、三条测试和一次变异。
 
-**三个点**：需求指向一个函数；三条测试断言具体金额（$14.99 → 75 分）；变异把 5% 改成 10%，套件红（`assert 50 != 75`）。
+**三个点**：需求指向一个函数；三条测试断言具体金额（$14.99 → 75 分）；变异把 5% 改成 10%，套件红（`assert 150 == 75`）。
 
 **怎么说**：*"Take one requirement: the fee is five percent of the price."* → `one function / three tests / 75 cents` → 停一下 → `50 != 75` → *"That is what we mean by traceable."*
 

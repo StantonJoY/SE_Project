@@ -8,7 +8,7 @@
 
 ## Slide 1 · Title（0:00–0:30）
 
-Good afternoon. We are group 26. We built an ad recommendation system, and this talk follows its three
+Good afternoon. We are group 26. We built an advertise recommendation system, and this talk follows its three
 iterations, from V1 to V3. I will start with what V1 actually does, then cover how the requirements
 changed in each round, and where we put the boundary between the model and the code. D will take over
 from the traceability part onward.
@@ -293,5 +293,5 @@ That is the main takeaway. Thank you — we are happy to take questions.
 
 - 每页读两遍：第一遍看稿，第二遍只看页标题。
 - 卡住时不要说 “sorry”，直接跳到该页的关键词（见 `PRESENTATION-SCRIPT.md`）。
-- 第 13 页的 `assert 150 == 75 和第 15 页的 `push declined` 要说慢一点，这两处是全场最实的证据。
+- 第 13 页的 `assert 150 == 75` 和第 15 页的 `push declined` 要说慢一点，这两处是全场最实的证据。
 - 第 18 页四处"不成立"不要加解释，承认完就翻页。
