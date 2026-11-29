@@ -8,10 +8,9 @@
 
 ## Slide 1 · Title（0:00–0:30）
 
-Good afternoon. We are group 26. We built an advertise recommendation system, and this talk follows its three
+Good afternoon. We are group 26. In our project, we built an advertise recommendation system or specifically, a steam game recommendation system, and this pre follows its three
 iterations, from V1 to V3. I will start with what V1 actually does, then cover how the requirements
-changed in each round, and where we put the boundary between the model and the code. D will take over
-from the traceability part onward.
+changed in each round, and where we put the boundary between the model and the code. My partner will take over from the traceability part onward.
 
 ## Slide 2 · V1（0:30–1:45）
 
@@ -31,17 +30,19 @@ is only allowed to choose from what the filter produced.
 
 ## Slide 3 · V2（1:45–3:00）
 
-V2 adds money. Advertisers submit a bid in integer cents, and each ad carries a budget. The model no
-longer decides anything about payment: it only supplies a relevance score. The final score is relevance
-multiplied by bid, computed by the auction code, and exactly one winner is selected. The winner is
-charged its own bid — pay-as-bid, not second price.
+V2 adds money, and the interesting question is who handles it.
 
-Budgets live in a local ledger. They persist across requests, so restarting the process does not reset
-them, and every request carries an id: if the same id arrives twice, we return the same result and do
-not charge twice.
+The first point: the model does not price. It still returns one candidate and a relevance score. The
+auction code computes relevance times bid, in integer cents, picks one winner deterministically, and
+charges that winner its own bid. Nothing the model outputs can set a price or change a budget.
 
-The point of this round is that the system now has state that must survive a restart, and a charge that
-must happen exactly once. Both of those are enforced in one transaction.
+The second point: one request is charged once. Each ad has a budget in a local ledger, and the budget
+update, the request record and the audit record are written in a single transaction. If the same request
+id arrives again, we return the same result and do not charge again. A retry, a timeout, or a restart
+therefore cannot produce a second charge.
+
+That is what this round is really about: money is deterministic code with an atomic commit, not
+something the model influences.
 
 ## Slide 4 · V3（3:00–4:15）
 

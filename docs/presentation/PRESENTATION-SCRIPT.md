@@ -53,19 +53,18 @@
 
 ---
 
-### 3 · 第二轮：加竞价 —— 1:45–3:00
+### 3 · 第二轮：计价在代码，一次请求只扣一次 —— 1:45–3:00
 
-**这页讲什么**：从"系统挑一条"变成"广告主报价，赢家按出价扣预算"。
+**这页讲什么**：V2 只讲两件事——**计价发生在代码里**，模型不参与；**一次请求只扣一次**，重试不重复计费。
 
-**三个点**
-1. 输入多了报价（整数分）和每条广告的预算。
-2. 模型只给相关性，最终分数 = 相关性 × 出价；一个赢家；按出价扣费。
-3. 预算跨请求持久；同一个 `request-id` 重放不重复扣费。
+**两个点**
+1. 模型不计价：它只给相关性；代码算 `相关性 × 出价`（整数分）、确定性选一个赢家、按出价扣费。
+2. 一次请求一次扣费：预算、请求记录、审计记录同一事务提交；同一 `request-id` 返回同结果、不二次扣费；重启不重置预算。
 
 **怎么说**
-- 直接说：*"V2 adds money: advertisers bid, one winner pays its own bid, and budgets persist across requests."*
-- 关键词：`bids in cents` → `relevance × bid` → `one winner` → `persist` → `idempotent`
-- 收在：*"So from V2 on, the system has state that must survive a restart, and a charge that must happen exactly once."*
+- 直接说：*"V2 adds money, and the interesting question is who handles it."*
+- 关键词：`relevance only` → `code prices in cents` → `one transaction` → `same id, no second charge`
+- 收在：*"Money is deterministic code with an atomic commit."*
 
 **不用讲**：Vickrey、账本表结构、幂等实现方式。
 
