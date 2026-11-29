@@ -54,16 +54,15 @@ Anything the schema does not have travels in a side channel, so no downstream st
 
 Second, the two rules the data forced. Content grading: the corpus contains violent and adult material,
 so each scene has a tier — family, campus, competitive — with an age backstop. Pricing: the bid comes
-from the game price, five percent, rounded to the cent, with a minimum of one cent and a budget of
-twenty times the bid.
+from the game price, five percent
 
 The keyword here is real data, unchanged schema.
 
 ## Slide 5 · Requirements（4:15–6:00）
 
 Requirements are written so that each line names the code it must hit. We added twenty-two requirements
-in V1, nineteen in V2, and twenty in V3 — sixty-one in total, and none were deleted. I will take three
-per round.
+in V1, nineteen in V2, and twenty in V3 — sixty-one in total, and none were deleted. Fourteen of them are
+functional; the other forty-seven are constraints, mostly invariants. I will take three per round.
 
 In V1: the model may only choose inside the filtered candidate set; any failure path must return a
 structured no-ad rather than an exception; and the renderer has exactly two output shapes. Those three
