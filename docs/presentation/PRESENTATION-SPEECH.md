@@ -172,15 +172,19 @@ Each one is now covered by a check that fails loudly. D will cover how.
 
 ## Slide 12 · Traceability（11:40–12:30）
 
+My part focuses on how we know these claims are true.
+
 Each link in the chain is checked by a different script: requirement to trace matrix, matrix to coverage
 map, coverage map to test, and test to mutation.
 
-Eight scripts each own one link: the requirements schema, the fitness functions, the safety paths, the
+Different scripts cover different parts of the chain: the requirements schema, the fitness functions, the safety paths, the
 test approvals, the semantic replay, the AI use log, the repository completeness check, and the mutation
 run.
 
 A requirement that points at a deleted symbol fails the build. A test that cannot fail fails the mutation
 gate. A broken link cannot hide, because a different check catches it.
+
+Across V1, V2, and V3, I used the same pattern: isolate the environment, reproduce the result, preserve the evidence, and explicitly recorded limitations.
 
 ## Slide 13 · FR-012（12:30–13:20）
 
@@ -190,8 +194,7 @@ The registry points at one function. The coverage map names three tests. The tes
 shapes: fourteen ninety-nine becomes seventy-five cents; fifty-nine ninety-nine becomes three hundred;
 and a free game becomes one cent.
 
-Then a mutation replaces five percent with ten percent. The suite fails with assert fifty not equal
-seventy-five.
+Then a mutation replaces five percent with ten percent. The test fails with assert 150 == 75.
 
 That is what we mean by traceable: a link that can fail, not a link in a document.
 
@@ -201,19 +204,23 @@ Seven checks run on every pull request. Test approval, static analysis, the requ
 semantic replay, the full offline regression, the mutation verification, and the AI use log.
 
 Gate one is the unusual one. It compares the approval timestamp with the earliest implementation commit.
-If the test was written before the approval, the gate fails — so a test cannot be approved after it was
-already written.
+The expected order is: write a failing test, obtain human approval, then implement.
+If approval comes after implementation, the gate fails.
 
 ## Slide 15 · Enforcement（14:10–15:00）
 
 Configuration is not evidence, so we tested the gates twice.
 
-First, a direct push to main was rejected: push declined due to repository rule violations, six of six
-required status checks expected.
+At the time of this test, the same direct push behaved differently before and
+after the rule was enabled. With the rule active, GitHub rejected the push and
+reported that six required checks were expected.
 
-Second, a real pull request sits at six of seven. The failing check is the regression gate, so the pull
-request cannot merge. That is the behaviour we wanted: the gate that stops a change is the one that
-actually found a problem, not the paperwork gate.
+We also observed a real pull request with six of the seven checks green.
+The regression check was red because test collection could not import the scripts
+package, so the change could not merge.
+
+The important point is that the failing check was the regression gate,
+not a documentation or approval check. The gate exposed a real repository problem.
 
 ## Slide 16 · Ruleset（15:00–15:35）
 
@@ -241,10 +248,10 @@ mode is silent: a test that cannot fail looks exactly like a test that passes.
 
 ## Slide 18 · What does not hold（16:25–17:10）
 
-Four things do not hold yet.
+Before the demo, I want to state what the project does not prove yet.
 
-Gate one is red for the V3 history: those tests were written before the approval mechanism existed. We
-recorded the gap as a debt item instead of backdating a timestamp.
+Gate 1 remains red for the V3 history because those tests predate the approval
+mechanism. We recorded that as TD-018 instead of backdating a timestamp.
 
 Runtime monitoring: twenty-two metrics are registered, and two are actually collected.
 
@@ -260,13 +267,13 @@ All four are in the debt register, each with a condition for re-opening.
 
 Two minutes, three commands.
 
-The first two run the same scene with two different audience tiers. The family tier returns an ad. The
-student tier rejects most candidates and tells us which rule rejected them. The difference is the tier,
-not the code.
+The first command uses a family scene. It returns one ad, with one audit record and exit code zero.
+The second command changes the user tag to student. It returns no_ad with
+reason compliance_rejected. The selected candidate is blocked by the campus
+tier because it contains Violence.
 
-The third command runs the bidding path. A fifty-nine ninety-nine game produces a three-hundred-cent
-bid, because the bid is five percent of the price. Then I run the same request id again: the result is
-identical, and the budget does not move.
+The third command runs the bidding path.It returns ad with a 300-cent bid and a 300-cent price.
+Then I run the same request id again: the result is identical, and the budget does not move.
 
 This is the system the report describes, running on the delivered commit.
 
@@ -278,7 +285,7 @@ Requirements that fail the build when they are not implemented. Invariants that 
 cannot be falsified. Tests that the implementation author may not read. And a gate that reports its own
 historical failure.
 
-That is what we would like you to take away. Thank you — we are happy to take questions.
+That is the main takeaway. Thank you — we are happy to take questions.
 
 ---
 
@@ -286,5 +293,5 @@ That is what we would like you to take away. Thank you — we are happy to take 
 
 - 每页读两遍：第一遍看稿，第二遍只看页标题。
 - 卡住时不要说 “sorry”，直接跳到该页的关键词（见 `PRESENTATION-SCRIPT.md`）。
-- 第 13 页的 `assert 50 != 75` 和第 15 页的 `push declined` 要说慢一点，这两处是全场最实的证据。
+- 第 13 页的 `assert 150 == 75 和第 15 页的 `push declined` 要说慢一点，这两处是全场最实的证据。
 - 第 18 页四处"不成立"不要加解释，承认完就翻页。
