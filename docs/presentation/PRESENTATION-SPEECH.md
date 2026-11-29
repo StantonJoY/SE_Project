@@ -41,8 +41,8 @@ update, the request record and the audit record are written in one transaction �
 The request id is also the idempotency key: if the same id arrives again, we return the same result and do
 not charge again. A retry, a timeout, or a restart therefore cannot produce a second charge.
 
-That is what this round is really about: money is deterministic code with an atomic commit, not
-something the model influences.
+That is what this round is really about — deterministic settlement: the code prices, and the charge
+commits once. The model only supplies relevance.
 
 ## Slide 4 · V3（3:00–4:15）
 

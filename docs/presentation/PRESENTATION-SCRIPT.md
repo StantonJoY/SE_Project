@@ -64,7 +64,7 @@
 **怎么说**
 - 直接说：*"V2 adds money, and the interesting question is who handles it."*
 - 关键词：`relevance only` → `code prices in cents` → `atomic commit` → `idempotent by request id`
-- 收在：*"Money is deterministic code with an atomic commit."*
+- 收在：*"Deterministic settlement: the code prices, and the charge commits once."*
 
 **不用讲**：Vickrey、账本表结构、幂等实现方式。
 
