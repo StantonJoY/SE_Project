@@ -89,11 +89,16 @@ rejects it, and there is no code path that can render it.
 Two: a fixed output shape. The model must return exactly three fields: the chosen id, a reason, and a
 confidence. An extra field or a missing field fails the parse.
 
-Three: compliance runs after the model, not before it. Any failed check produces no-ad. Compliance is
-the final authority, and it is deterministic.
+Three: compliance runs after the model, not before it. There are five checks, in this order — the id must
+exist in the candidate set, the title and copy must contain no banned word, the banned-check flag must be
+off, the category must be allowed for this time slot, and the scene rules must pass. V3 does not add a
+sixth check; it injects its content tier into the last one. If any check fails, the result is no_ad.
 
 Four: the selector package is structurally forbidden to import the compliance package. If someone tried
 to let the model influence compliance, the build would fail.
+
+The output has exactly two shapes: an ad record with the ad fields, an explanation, a confidence and an
+audit id, or a no_ad record with a reason code and the same audit id.
 
 The consequence is simple: the worst outcome is no ad. A wrong ad is not reachable through this path.
 

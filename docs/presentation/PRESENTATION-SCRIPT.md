@@ -114,7 +114,7 @@
 **三个点**
 1. 闭集：候选集之外的 `ad_id` 一律无效。
 2. 输出格式固定：恰好三个字段，多一个少一个都判失败。
-3. 合规在模型之后，任一检查失败即 `no_ad`；`selector/` 在结构上禁止 import `compliance/`。
+3. 合规在模型之后，五步依次为 `output_exists` → `banned_words` → `banned_check` → `category` → `scene`，任一失败即 `no_ad`；`selector/` 结构上禁止 import `compliance/`。
 
 **怎么说**
 - 直接说：*"This is where our main design rule applies: the model is an advisor, the code is the executive."*
