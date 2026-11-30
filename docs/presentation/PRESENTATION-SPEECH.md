@@ -130,8 +130,9 @@ Roles were assigned before implementation. I owned the direction, the process ar
 V3 implementation. Yuebin owned architecture and AI review. Qiyan owned the V2 auction, the ledger, and
 integration. Zhechun owned independent testing and the evidence package.
 
-Contribution shares follow those roles, not the other way round: they were agreed in a team meeting from
-the roles and the delivered artifacts, and the numbers are reported in section three of the report.
+Contribution shares follow those roles: thirty-three percent for me, and twenty-two percent for each of the
+other three. The average is one, and the shares were agreed in a team meeting from the roles and the
+delivered artifacts, not from hours.
 
 ## Slide 9 · Three roles（9:00–9:40）
 

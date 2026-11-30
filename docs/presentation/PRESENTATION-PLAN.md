@@ -42,7 +42,7 @@
 |---|---|---|---|---|
 | 1 | Requirements and specification | ✅ | 3–6 | V1/V2/V3 的规则；`requirements.yaml`（61 条，14 FR / 47 NFR） |
 | 2 | Architectural design and integration | ✅ | 7 | 三条带架构图；`git diff` 证明基线未改 |
-| 3 | Team coordination and individual contributions | ✅ | 8 | 角色与职责表；`Report.md` §3（份额明细） |
+| 3 | Team coordination and individual contributions | ✅ | 8 | 角色 + 份额 33.33% / 22.22%×3 |
 | 4 | Human–agent interaction | ✅ | 9–10 | 三角色盲测；三个失败案例 |
 | 5 | Traceability throughout development | ✅ | 11–12 | 覆盖表 + `assert 150 == 75` |
 | 6 | Code review, QA, CI/CD | ✅ | 13–15 | 七道门禁 + 三张截图 |
@@ -91,7 +91,7 @@
 | 5 | 只读语料、投影不扩 schema、分级、定价 | `src/corpus/` |
 | 6 | 61 条：14 FR / 47 NFR，每条指向代码 | `requirements.yaml` |
 | 7 | 模型夹在两条确定性带之间 | 架构图 PNG |
-| 8 | 角色先定；份额在报告里，不在页面上 | `Report.md` §3 |
+| 8 | 角色先定；份额 33.33% / 22.22%×3，平均 1.0 | `Report.md` §3.2 |
 | 9 | 写实现的不读测试 | `test-approvals.yaml` |
 | 10 | 三个失败都不是读代码能发现的 | `bug-diary.md` |
 | 11 | 八个脚本各守一环 | 覆盖表 |
