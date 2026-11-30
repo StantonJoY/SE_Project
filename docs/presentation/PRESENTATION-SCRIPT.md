@@ -154,12 +154,12 @@
 
 **这页讲什么**：角色先确定，贡献比例按角色和交付物算。
 
-**三个点**：四人各一句职责；份额 33.33% / 22.22% ×3，平均 1.0；依据是角色与交付物，不用工时。
+**三个点**：四人各一句职责；份额 33.33% / 22.22% ×3，权重 1.333 / 0.889 ×3，平均 1.0；依据是角色与交付物，不用工时。
 
 **怎么说**
 - 直接说：*"Roles were assigned before implementation; the contribution weights follow those roles."*
-- 关键词：`who owned what` → `33 / 22 ×3` → `roles and artifacts`
-- 收在：*"The average is 1.0, agreed in a team meeting."*
+- 关键词：`who owned what` → `33 / 22` → `weights 1.333 / 0.889` → `roles and artifacts`
+- 收在：*"Weights are shares times four; the average is 1.0."*
 
 **不用讲**：自评内容。
 

@@ -131,8 +131,8 @@ V3 implementation. Yuebin owned architecture and AI review. Qiyan owned the V2 a
 integration. Zhechun owned independent testing and the evidence package.
 
 Contribution shares follow those roles: thirty-three percent for me, and twenty-two percent for each of the
-other three. The average is one, and the shares were agreed in a team meeting from the roles and the
-delivered artifacts, not from hours.
+other three. The weights are those shares times four, so 1.333 and 0.889, with an average of one. They were
+agreed in a team meeting from the roles and the delivered artifacts, not from hours.
 
 ## Slide 9 · Three roles（9:00–9:40）
 
