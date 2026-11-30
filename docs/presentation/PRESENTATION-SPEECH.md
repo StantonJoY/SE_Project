@@ -161,7 +161,7 @@ disagreed with it.
 
 Each one is now covered by a check that fails loudly. D will cover how.
 
-## Slide 11 · Traceability（11:40–12:30）
+## Slide 11 · Traceability（10:25–11:15）
 
 My part focuses on how we know these claims are true.
 
@@ -176,7 +176,7 @@ gate. A broken link cannot hide, because a different check catches it.
 
 Across V1, V2, and V3, I used the same pattern: isolate the environment, reproduce the result, preserve the evidence, and explicitly recorded limitations.
 
-## Slide 12 · FR-012（12:30–13:20）
+## Slide 12 · FR-012（11:15–12:10）
 
 Take one requirement: the ad fee is five percent of the game price.
 
@@ -188,7 +188,7 @@ Then a mutation replaces five percent with ten percent. The test fails with asse
 
 That is what we mean by traceable: a link that can fail, not a link in a document.
 
-## Slide 13 · Seven gates（13:20–14:10）
+## Slide 13 · Seven gates（12:10–13:05）
 
 Seven checks run on every pull request. Test approval, static analysis, the requirements schema, the
 semantic replay, the full offline regression, the mutation verification, and the AI use log.
@@ -197,7 +197,7 @@ Gate one is the unusual one. It compares the approval timestamp with the earlies
 The expected order is: write a failing test, obtain human approval, then implement.
 If approval comes after implementation, the gate fails.
 
-## Slide 14 · Enforcement（14:10–15:00）
+## Slide 14 · Enforcement（13:05–14:00）
 
 Configuration is not evidence, so we tested the gates twice.
 
@@ -212,7 +212,7 @@ package, so the change could not merge.
 The important point is that the failing check was the regression gate,
 not a documentation or approval check. The gate exposed a real repository problem.
 
-## Slide 15 · Ruleset（15:00–15:35）
+## Slide 15 · Ruleset（14:00–14:35）
 
 Two points from this screen.
 
@@ -223,7 +223,7 @@ skip it.
 The practical consequence is at the bottom: the docs directory is not a code-owner path, so documentation
 can land without an approval. It still cannot land without green CI.
 
-## Slide 16 · Process changes（15:35–16:25）
+## Slide 16 · Process changes（14:35–15:25）
 
 Three changes to our process, each triggered by evidence.
 
@@ -236,7 +236,7 @@ The same rule appearing in three places forced a single source of truth and a do
 Each change cost something. Mutation adds about fifty seconds per run. We kept it because its failure
 mode is silent: a test that cannot fail looks exactly like a test that passes.
 
-## Slide 17 · What does not hold（16:25–17:10）
+## Slide 17 · What does not hold（15:25–16:10）
 
 Before the demo, I want to state what the project does not prove yet.
 
@@ -253,7 +253,7 @@ currency.
 
 All four are in the debt register, each with a condition for re-opening.
 
-## Slide 18 · Demo（17:10–19:10）
+## Slide 18 · Demo（16:10–18:10）
 
 Two minutes, three commands.
 
@@ -267,7 +267,7 @@ Then I run the same request id again: the result is identical, and the budget do
 
 This is the system the report describes, running on the delivered commit.
 
-## Slide 19 · Close（19:10–19:45）
+## Slide 19 · Close（18:10–18:45）
 
 Our deliverable is not only the recommender. It is the constraint set around it.
 
